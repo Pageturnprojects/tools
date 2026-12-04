@@ -224,7 +224,7 @@ h2.sh.lt{color:var(--white)}
   <div class="st-overlay"></div>
   <div class="st-dots"></div>
   <div class="st-wrap">
-    <div class="st-tag">15 Questions · About 5 Minutes</div>
+    <div class="st-tag">20 Questions · About 7 Minutes</div>
     <h1 class="st-h1">The Program Ready<br><span>Scorecard</span></h1>
     <p class="st-sub">Find out where your program stands across the five pillars that determine whether you're in control of your capital program — or reacting to it. No email required to see your results.</p>
     <button class="btn btn-grn" id="startBtn" style="font-size:.88rem;padding:.95rem 2.2rem;margin-bottom:2.75rem">Start the Scorecard →</button>
@@ -300,7 +300,7 @@ h2.sh.lt{color:var(--white)}
     <div class="st-dots"></div>
     <div class="rs-hero-in">
       <span class="rs-lbl">Your Program Ready Score</span>
-      <div><span class="rs-score-num" id="scoreNum">0</span><span class="rs-score-of">/75</span></div>
+      <div><span class="rs-score-num" id="scoreNum">0</span><span class="rs-score-of">/100</span></div>
       <div class="rs-band" id="scoreBand"></div>
       <p class="rs-band-desc" id="scoreBandDesc"></p>
     </div>
@@ -360,178 +360,233 @@ h2.sh.lt{color:var(--white)}
 <!-- FOOTER -->
 <script>
 /* ════════════════════════════════════════════════════════════
-   QUESTION DATA — 15 questions, 3 per pillar, 5 pillars total
+   QUESTION DATA — 20 questions, 4 per pillar, 5 pillars total
    Each option scores 1 (weakest) to 5 (strongest)
 ════════════════════════════════════════════════════════════ */
 const QUESTIONS = [
   // ── MISSION ──
   {
     pillar: 'Mission',
-    text: "Could every board member describe what this bond program is actually trying to accomplish — in the same words?",
+    text: "Do your Superintendent, CBO, and Facilities Leadership define program success the same way — with identical, documented priorities?",
     options: [
-      { text: "Honestly, no — we'd get five different answers from five board members.", score: 1 },
-      { text: "Maybe one or two people could explain it consistently.", score: 2 },
-      { text: "Most of leadership agrees, but it's never been put on paper.", score: 3 },
-      { text: "We have a shared understanding, but nothing's documented.", score: 4 },
-      { text: "Yes — and it's written down somewhere everyone can point to.", score: 5 }
+      { text: "No — each leader has a different sense of what success looks like.", score: 1 },
+      { text: "Loosely aligned, but priorities have never been put on paper.", score: 2 },
+      { text: "There's general agreement, but it hasn't been formally shared or recorded.", score: 3 },
+      { text: "Mostly aligned, with one or two gaps in documentation.", score: 4 },
+      { text: "Yes — shared priorities are documented and everyone points to the same thing.", score: 5 }
     ]
   },
   {
     pillar: 'Mission',
-    text: "Do you have a documented record of what was actually promised to voters in the bond language?",
+    text: "Has leadership physically walked every campus with principals and site staff to verify what the master plan still gets right — and what has changed on the ground?",
     options: [
-      { text: "Not really — it's somewhere in old ballot materials, if anywhere.", score: 1 },
-      { text: "We could find it, but no one's pulled it together.", score: 2 },
-      { text: "We have it, but haven't checked current projects against it.", score: 3 },
-      { text: "We reference it occasionally, informally.", score: 4 },
-      { text: "Yes — it's an active reference we test projects against.", score: 5 }
+      { text: "No — the master plan hasn't been tested against current conditions on any campus.", score: 1 },
+      { text: "A few campuses have been informally reviewed, but nothing was documented.", score: 2 },
+      { text: "Some campuses have been walked, but the reviews weren't comprehensive.", score: 3 },
+      { text: "Most campuses have been reviewed with site staff; a few are still pending.", score: 4 },
+      { text: "Yes — leadership has walked every campus with principals and site staff, and findings are documented.", score: 5 }
     ]
   },
   {
     pillar: 'Mission',
-    text: "If your superintendent or a majority of the board changed tomorrow, would the program's priorities survive the transition?",
+    text: "Have site staff and community input directly shaped your program priorities — with both areas of consensus and formal disagreement on record?",
     options: [
-      { text: "No — priorities would likely shift with whoever's new.", score: 1 },
-      { text: "Probably not fully — a lot lives in people's heads.", score: 2 },
-      { text: "Somewhat — key staff would carry it forward informally.", score: 3 },
-      { text: "Mostly — there's documentation, just not comprehensive.", score: 4 },
-      { text: "Yes — there's a documented Mission new leadership can pick up.", score: 5 }
+      { text: "No — decisions were made without formal input from site staff or the community.", score: 1 },
+      { text: "Some conversations happened, but nothing was recorded or systematically collected.", score: 2 },
+      { text: "Input was gathered from some groups; it was considered but not formally documented.", score: 3 },
+      { text: "Input from most stakeholders is documented; areas of disagreement weren't fully captured.", score: 4 },
+      { text: "Yes — site staff and community input shaped priorities, and both consensus and disagreement are formally recorded.", score: 5 }
+    ]
+  },
+  {
+    pillar: 'Mission',
+    text: "If your Superintendent or key leadership turned over tomorrow, could a successor immediately execute the program from documented commitments and historical reasoning alone?",
+    options: [
+      { text: "No — most of the program's rationale lives only in people's heads.", score: 1 },
+      { text: "Unlikely — a new leader would spend months rebuilding context.", score: 2 },
+      { text: "Partially — key decisions are captured, but not comprehensively.", score: 3 },
+      { text: "Mostly — there's solid documentation, with a few meaningful gaps.", score: 4 },
+      { text: "Yes — documented commitments and historical reasoning are fully in place for any successor.", score: 5 }
     ]
   },
   // ── MONEY ──
   {
     pillar: 'Money',
-    text: "Do you know your remaining program contingency right now — to the dollar?",
+    text: "Does a dynamic financial model prove that your available and projected funds will cover every planned project through final closeout?",
     options: [
-      { text: "I'm not sure we have a program-level contingency at all.", score: 1 },
-      { text: "There's a number somewhere — I'd have to go dig for it.", score: 2 },
-      { text: "I have a rough idea, but it's not current.", score: 3 },
-      { text: "I know it, but it's only tracked at the project level.", score: 4 },
-      { text: "Yes — tracked at the program level, and current right now.", score: 5 }
+      { text: "No — we don't have a model that links funding to full program completion.", score: 1 },
+      { text: "We have rough numbers, but nothing that tests affordability to closeout.", score: 2 },
+      { text: "A model exists, but it doesn't project all the way through final closeout.", score: 3 },
+      { text: "We have a model, but it's not updated when program conditions change.", score: 4 },
+      { text: "Yes — a dynamic model proves full coverage from now through final closeout.", score: 5 }
     ]
   },
   {
     pillar: 'Money',
-    text: "Are your project budgets built with real markups — soft costs, owner costs, escalation — or are they closer to construction-cost guesses?",
+    text: "Does your entire program budget live in one place — covering construction, escalation, soft costs, owner costs, staffing, and contingencies?",
     options: [
-      { text: "Mostly construction cost — markups aren't really built in.", score: 1 },
-      { text: "Some markup is applied, but inconsistently across projects.", score: 2 },
-      { text: "We apply markups, but escalation is more of a guess.", score: 3 },
-      { text: "Markups and escalation are both modeled, just not formalized.", score: 4 },
-      { text: "Yes — real soft costs, owner costs, and honest escalation by year.", score: 5 }
+      { text: "No — the budget is scattered across separate project spreadsheets.", score: 1 },
+      { text: "Most of it's in one place, but soft costs and owner costs are tracked separately.", score: 2 },
+      { text: "One file exists, but it's not fully comprehensive or current.", score: 3 },
+      { text: "One file covers most of it, with a few categories tracked elsewhere.", score: 4 },
+      { text: "Yes — one living file covers every cost category, updated and accurate.", score: 5 }
     ]
   },
   {
     pillar: 'Money',
-    text: "If costs escalate faster than expected next year, do you have a model that shows you the impact before it shows up in a board meeting?",
+    text: "Do your project budgets automatically adjust for compounding escalation whenever target construction dates move in the master schedule?",
     options: [
-      { text: "No — we'd find out when a bid comes in high.", score: 1 },
-      { text: "Not really a model, more of a gut check after the fact.", score: 2 },
-      { text: "We could estimate it manually, but it'd take real effort.", score: 3 },
-      { text: "We have a rough model, not regularly updated.", score: 4 },
-      { text: "Yes — escalation impact is visible before it's a surprise.", score: 5 }
+      { text: "No — escalation is applied as a fixed percentage, not tied to actual schedule movement.", score: 1 },
+      { text: "We know escalation is an issue, but it's not dynamically modeled.", score: 2 },
+      { text: "Escalation is modeled on some projects, but isn't linked to the master schedule.", score: 3 },
+      { text: "Most budgets adjust for escalation; a few projects still use static assumptions.", score: 4 },
+      { text: "Yes — every project budget automatically adjusts for escalation when its construction date moves.", score: 5 }
+    ]
+  },
+  {
+    pillar: 'Money',
+    text: "Do cash flow projections show exactly when bond sales and state matching funds must arrive to prevent project delays or deficits?",
+    options: [
+      { text: "No — we don't have cash flow projections linked to funding timing.", score: 1 },
+      { text: "We know funding timing is important, but we haven't mapped it out precisely.", score: 2 },
+      { text: "Some funding timing is projected; it's not tied to specific project milestones.", score: 3 },
+      { text: "Most funding timing is mapped; a few key dates aren't fully modeled.", score: 4 },
+      { text: "Yes — projections show exactly when bond sales and state funds must arrive to cover program cash flow.", score: 5 }
     ]
   },
   // ── TEAM ──
   {
     pillar: 'Team',
-    text: "If your facilities director left tomorrow, would anything stall?",
+    text: "If your Facilities Director or a key consultant left tomorrow, would the program maintain momentum — or would institutional records and history walk out the door with them?",
     options: [
-      { text: "Almost everything — most of what they know isn't written down.", score: 1 },
-      { text: "A lot would stall. We'd be scrambling.", score: 2 },
-      { text: "Some things would stall, but we'd manage.", score: 3 },
-      { text: "Most processes are documented, a few gaps remain.", score: 4 },
-      { text: "Nothing would stall — every role has a documented backup.", score: 5 }
+      { text: "Almost everything would stall — most knowledge isn't written down.", score: 1 },
+      { text: "A lot would be lost. We'd spend months rebuilding context.", score: 2 },
+      { text: "Some would stall, but we'd manage — key documents exist.", score: 3 },
+      { text: "Most processes are documented, with a few critical gaps.", score: 4 },
+      { text: "Nothing critical would be lost — records and institutional history are fully documented.", score: 5 }
     ]
   },
   {
     pillar: 'Team',
-    text: "Are core processes — contract initiation, invoicing, board item prep — documented somewhere, or do they live in someone's head?",
+    text: "Are your workflows for contracts, board approvals, invoices, and project handoffs documented with defined steps and clear ownership?",
     options: [
-      { text: "Almost entirely in people's heads.", score: 1 },
-      { text: "A little documented, mostly informal habit.", score: 2 },
-      { text: "Some processes written down, most are not.", score: 3 },
-      { text: "Most are documented, a few key ones aren't.", score: 4 },
-      { text: "Yes — documented and used as the actual reference.", score: 5 }
+      { text: "No — these processes aren't documented and vary depending on who's available.", score: 1 },
+      { text: "Some informal documentation exists, but most workflows rely on individual memory.", score: 2 },
+      { text: "SOPs exist for some workflows, but they're incomplete or inconsistently used.", score: 3 },
+      { text: "Most workflows are documented; a few still rely on informal habits.", score: 4 },
+      { text: "Yes — all key workflows have defined steps and clear ownership, and the team follows them consistently.", score: 5 }
     ]
   },
   {
     pillar: 'Team',
-    text: "Does every project have one clearly responsible owner, with no overlap and no gaps?",
+    text: "Does your capital team have dedicated, recurring time for planning, risk review, and job walks — or does reactive work consistently crowd that out?",
     options: [
-      { text: "Ownership is pretty fuzzy across the board.", score: 1 },
-      { text: "Some projects have a clear owner, many don't.", score: 2 },
-      { text: "Most do, but a few fall into gray areas.", score: 3 },
-      { text: "Nearly all do, with rare exceptions.", score: 4 },
-      { text: "Yes — every project has one clear, documented owner.", score: 5 }
+      { text: "Reactive work is constant — planning time gets cancelled or never happens.", score: 1 },
+      { text: "We try to protect planning time, but it's frequently lost to urgent requests.", score: 2 },
+      { text: "Protected time exists on paper, but it's not consistently held.", score: 3 },
+      { text: "Planning time mostly happens — occasionally disrupted during heavy periods.", score: 4 },
+      { text: "Yes — dedicated planning, risk review, and job walk time is protected and consistent.", score: 5 }
+    ]
+  },
+  {
+    pillar: 'Team',
+    text: "Can district staff open and review live budgets, schedules, and contracts anytime — without waiting for a consultant report?",
+    options: [
+      { text: "No — the consultant controls access and staff have to request data each time.", score: 1 },
+      { text: "Staff can get data, but it requires the consultant to pull and format it.", score: 2 },
+      { text: "Some data is accessible directly, but key documents still go through the consultant.", score: 3 },
+      { text: "Most information is accessible to district staff; a few critical items still require the consultant.", score: 4 },
+      { text: "Yes — district staff can open and evaluate live budgets, schedules, and contracts anytime, without waiting.", score: 5 }
     ]
   },
   // ── GAMEPLAN ──
   {
     pillar: 'Gameplan',
-    text: "Was your project sequence pressure-tested against funding, DSA timelines, and the school calendar — or is it just the order that seemed easiest?",
+    text: "Does your master schedule link design, DSA review, bidding, construction, and move-in milestones — with real dependencies driving the sequence?",
     options: [
-      { text: "It's just the order that seemed easiest at the time.", score: 1 },
-      { text: "We thought about it, but never actually tested it.", score: 2 },
-      { text: "Partially — we checked some constraints, not all of them.", score: 3 },
-      { text: "Mostly tested, with a few open assumptions.", score: 4 },
-      { text: "Fully tested — funding, DSA windows, and the calendar all line up.", score: 5 }
+      { text: "No — we have project timelines, but nothing linking the full program in sequence.", score: 1 },
+      { text: "A rough timeline exists, but it doesn't reflect real dependencies.", score: 2 },
+      { text: "Dependencies are partially mapped, but the schedule isn't fully integrated.", score: 3 },
+      { text: "Most dependencies are linked; a few milestones are still placeholder estimates.", score: 4 },
+      { text: "Yes — a comprehensive dependency-driven schedule covers every phase for every project.", score: 5 }
     ]
   },
   {
     pillar: 'Gameplan',
-    text: "Do you have a documented risk register — with likelihood, impact, and an assigned owner for each risk?",
+    text: "Has project sequencing been stress-tested against school calendars, student safety, campus operational capacity, and seasonal weather windows?",
     options: [
-      { text: "No formal risk register exists.", score: 1 },
-      { text: "We talk about risks, but nothing's written down.", score: 2 },
-      { text: "A basic list exists, not regularly maintained.", score: 3 },
-      { text: "A real register exists, just not consistently updated.", score: 4 },
-      { text: "Yes — maintained, with likelihood, impact, and an owner each.", score: 5 }
+      { text: "No — we set a sequence that looked reasonable and moved forward.", score: 1 },
+      { text: "We thought through the sequencing, but no formal testing was done.", score: 2 },
+      { text: "Some sites were tested; others were sequenced based on assumptions.", score: 3 },
+      { text: "Most sequencing has been stress-tested; a few sites still have untested assumptions.", score: 4 },
+      { text: "Yes — every project's phasing has been tested against calendars, capacity, safety, and weather.", score: 5 }
     ]
   },
   {
     pillar: 'Gameplan',
-    text: "Has every principal individually reviewed and signed off on their own project scope before it went to the board?",
+    text: "Have principals and operational leads reviewed and signed off on construction logistics, phasing plans, and enrollment capacities for their sites?",
     options: [
-      { text: "No — principals generally find out along with everyone else.", score: 1 },
-      { text: "A few have been looped in informally.", score: 2 },
-      { text: "Some principals have reviewed their scope, not all.", score: 3 },
-      { text: "Most have reviewed it, sign-off isn't formal.", score: 4 },
-      { text: "Yes — every principal reviewed and signed off before the board saw it.", score: 5 }
+      { text: "No — principals weren't involved in phasing decisions.", score: 1 },
+      { text: "We've had informal conversations, but nothing was formally reviewed or signed off.", score: 2 },
+      { text: "Some principals have reviewed the phasing; others haven't been engaged.", score: 3 },
+      { text: "Most principals have reviewed and provided input; formal sign-off is still pending at a few sites.", score: 4 },
+      { text: "Yes — every principal and operational lead has reviewed and signed off on logistics, phasing, and capacity.", score: 5 }
+    ]
+  },
+  {
+    pillar: 'Gameplan',
+    text: "Are supporting projects — utility upgrades, interim housing, off-site improvements — budgeted and scheduled before design starts on the main scope?",
+    options: [
+      { text: "No — supporting projects are usually identified after design is underway.", score: 1 },
+      { text: "We're aware of them, but they're not formally budgeted until they become urgent.", score: 2 },
+      { text: "Some are captured; others surface as surprises during construction.", score: 3 },
+      { text: "Most are identified and budgeted; a few still get missed.", score: 4 },
+      { text: "Yes — every supporting project is budgeted and scheduled before the main design starts.", score: 5 }
     ]
   },
   // ── STORY ──
   {
     pillar: 'Story',
-    text: "When's the last time you told your board or community something went well, without being asked first?",
+    text: "Does meaningful program progress reach your board and community on a consistent schedule — before anyone has to ask?",
     options: [
-      { text: "I honestly can't remember the last time we did that.", score: 1 },
-      { text: "It's been a while — we mostly report when asked.", score: 2 },
-      { text: "Occasionally, but not on any set cadence.", score: 3 },
-      { text: "Fairly regularly, just not on a consistent structure.", score: 4 },
-      { text: "Recently — it's part of our regular reporting cadence.", score: 5 }
+      { text: "No — we report when something goes wrong, or when someone asks.", score: 1 },
+      { text: "Occasionally, but we're mostly reactive to board questions.", score: 2 },
+      { text: "We share updates sometimes, but on no consistent cadence.", score: 3 },
+      { text: "Fairly regularly, but not on a fixed, predictable schedule.", score: 4 },
+      { text: "Yes — progress and milestone wins go out consistently, before anyone has to ask.", score: 5 }
     ]
   },
   {
     pillar: 'Story',
-    text: "Do you have a consistent reporting cadence for your board and CBOC, or does reporting happen reactively?",
+    text: "Does your district follow a predictable reporting schedule — maintaining a consistent cadence through both quiet periods and active construction phases?",
     options: [
-      { text: "Reactively — mostly when someone asks a question.", score: 1 },
-      { text: "Loosely consistent, but easy to fall behind on.", score: 2 },
-      { text: "A cadence exists, but isn't always followed.", score: 3 },
-      { text: "Mostly consistent, occasionally slips.", score: 4 },
-      { text: "Yes — a fixed, reliable reporting cadence we hold to.", score: 5 }
+      { text: "No — reporting happens when there's something to announce or when someone asks.", score: 1 },
+      { text: "We report during active construction, but go quiet between major milestones.", score: 2 },
+      { text: "A reporting schedule exists, but it's not consistently followed.", score: 3 },
+      { text: "The cadence is mostly consistent; it occasionally slips during quieter phases.", score: 4 },
+      { text: "Yes — a predictable reporting schedule is maintained regardless of construction activity.", score: 5 }
     ]
   },
   {
     pillar: 'Story',
-    text: "If a community member asked what's actually changed because of this bond, could you show them — not just tell them?",
+    text: "Do your public updates show how bond spending directly improved student environments and upheld the original ballot commitments?",
     options: [
-      { text: "Not easily — we don't have before-and-after documentation.", score: 1 },
-      { text: "We'd have to pull something together on the spot.", score: 2 },
-      { text: "We have some documentation, but it's scattered.", score: 3 },
-      { text: "Mostly yes, with some gaps in older projects.", score: 4 },
-      { text: "Yes — we have clear before-and-after proof, ready to share.", score: 5 }
+      { text: "No — updates focus on construction activity, not outcomes for students.", score: 1 },
+      { text: "Student outcomes are mentioned occasionally, but not consistently tied to bond spending.", score: 2 },
+      { text: "Some updates connect spending to outcomes; others don't.", score: 3 },
+      { text: "Most updates make the connection; a few miss it.", score: 4 },
+      { text: "Yes — every public update shows how bond spending improved student environments and fulfilled ballot promises.", score: 5 }
+    ]
+  },
+  {
+    pillar: 'Story',
+    text: "Are post-mortems and lessons learned systematically recorded after projects — and applied to upcoming procurements and designs?",
+    options: [
+      { text: "No — once a project closes, we move on and repeat the same process.", score: 1 },
+      { text: "We talk about lessons learned, but nothing gets written down.", score: 2 },
+      { text: "Some lessons are recorded informally; they're rarely applied to future work.", score: 3 },
+      { text: "Post-mortems happen on most projects; lessons get applied inconsistently.", score: 4 },
+      { text: "Yes — every project closes with a post-mortem, and lessons are built into the next procurement.", score: 5 }
     ]
   }
 ];
@@ -547,10 +602,9 @@ const PILLAR_GAP_COPY = {
 };
 
 const SCORE_BANDS = [
-  { min: 15, max: 29, label: "Significant Exposure", desc: "Your program is largely undocumented and reactive right now. Most decisions are being made by whoever\u2019s in the room \u2014 which is exactly the gap the Program Ready Scorecard is designed to surface." },
-  { min: 30, max: 44, label: "Partial Foundation", desc: "Some of the basics exist, but they live in people's heads more than on paper. That's normal \u2014 and it's also exactly where things start to slip." },
-  { min: 45, max: 59, label: "Solid, Room to Tighten", desc: "You've got real structure in place. The gaps that remain are specific, not systemic \u2014 worth naming and closing before they compound." },
-  { min: 60, max: 75, label: "Strong Across the Board", desc: "Your program is in genuinely good shape across all five pillars. The conversation from here is about sustaining it, not building it." }
+  { min: 20, max: 59, label: "At-Risk Program", desc: "Your program is largely undocumented and reactive right now. Most decisions are being made without a consistent owner framework \u2014 which is exactly the gap the Program Ready Scorecard is designed to surface." },
+  { min: 60, max: 84, label: "Emerging Foundation", desc: "Some of the right structures exist, but they\u2019re not yet consistent across all five pillars. That\u2019s normal at this stage \u2014 and it\u2019s where programs start to slip if left unaddressed." },
+  { min: 85, max: 100, label: "Program Ready", desc: "Your program is in genuinely good shape across all five pillars. The conversation from here is about sustaining that as conditions change, not building it from scratch." }
 ];
 
 /* ════════════════════════════════════════════════════════════
@@ -848,9 +902,9 @@ document.getElementById('modalSendBtn').addEventListener('click', () => {
   const r = computedResults;
   if (!r) return;
   const to = document.getElementById('modalEmailInput').value.trim();
-  const subject = `Your Program Ready Scorecard Results: ${r.overallTotal}/75 \u2014 ${r.band.label}`;
+  const subject = `Your Program Ready Scorecard Results: ${r.overallTotal}/100 \u2014 ${r.band.label}`;
   let body = `OWNER INTELLIGENCE SCORECARD RESULTS\n\n`;
-  body += `Overall Score: ${r.overallTotal} / 75 \u2014 ${r.band.label}\n${r.band.desc}\n\n`;
+  body += `Overall Score: ${r.overallTotal} / 100 \u2014 ${r.band.label}\n${r.band.desc}\n\n`;
   body += `PILLAR BREAKDOWN\n`;
   PILLAR_ORDER.forEach(p => { body += `${p}: ${r.pillarAverages[p].toFixed(1)} / 5\n`; });
   body += `\nWHERE THE GAP IS\n${PILLAR_GAP_COPY[r.weakestPillar]}\n\n`;
