@@ -935,7 +935,6 @@ body.embed-mode #hero { min-height: 600px; }
           <button class="btn btn-outline" onclick="emailMyselfCopy()">✉ Email Myself a Copy</button>
           <button class="btn btn-outline" onclick="showPage('report')">📄 Prepare Printable Report</button>
         </div>
-        <p style="color:var(--fg-muted); font-size:0.75rem; margin:0.75rem auto 0; max-width:60ch;">"Email Myself a Copy" opens your own email app with a link pre-filled — Pageturn does not collect or store your email address.</p>
         <div style="margin-top:1.75rem; padding-top:1.5rem; border-top:1px solid var(--border);">
           <button class="btn btn-ghost" onclick="startOver()">↺ Start Over</button>
         </div>
@@ -1750,7 +1749,6 @@ function emailMyselfCopy() {
     '\n\nReminder: this is conceptual planning information only — not a cost estimate, budget, bid forecast, or professional opinion of probable cost.'
   );
   // Opens the user's own email client with themself as an available "To:" field to fill in.
-  // No email address is collected, transmitted to, or stored by Pageturn.
   window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
 }
 
