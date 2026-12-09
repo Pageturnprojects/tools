@@ -6,7 +6,7 @@
 <title>Program Ready Scorecard — Pageturn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 
 <!-- ── GOOGLE ANALYTICS (GA4) ───────────────────────────────────────────
      Replace G-XXXXXXXXXX below with your actual GA4 Measurement ID.
@@ -39,7 +39,13 @@
   --green-mid:#8F9E94;
   --rule:rgba(58,61,64,0.12);
   --rule-dark:rgba(255,255,255,0.09);
-  --font:'Inter',system-ui,sans-serif;
+  --font:'Lato',system-ui,sans-serif;
+  --font-head:'Space Grotesk','Lato',system-ui,sans-serif;
+  --i-mission:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgAgMAAACf9p+rAAAADFBMVEUAAAAAAAAAAAAAAAA16TeWAAAABHRSTlMA/1Wq/MSxkAAABA1JREFUeNp1lkFoHFUYx3/zZjaZ2WR1kN26xj1M0m7cJC3mYBCp6IAelF72UNI9BFnBQ70twaOWIaQoIkWkbXoQTAqeegkV1EvMbCC2XiTCxuYQwihagqawBrETM+x6eDM7s9l1YNk335/v+7/3vf//Y1T6PVPertIvvnYL1P7xL5/QeuPnbhljA8VeQC2pt0GIHuCztA/QA2Q2RgHMnoTtKrvAiyd3lXm0wvjX8OzJhBtVOIX8JR9lFigC2RPkL4wAntt7uEsASg2ud2cYCoCyD290J8zIIg9gpxuY7eDlrlJG+Nb4/ERLCpfl/9HRr1bXRT2YiLisoWRL1D8b4Wp/8mGyVFqPVq1vuzhKVrx2khQ/A0JGUklArYDYvgRAMakSfXqL4YdX/tkCir8nMoou5NyhOYBskuJpoAE3AXaTwC6IsrwmKkS6en5cfw/aJuy7NsKPznFuHN8E3YPAgbYZAkOliamtKmgO+IDuhaUmBxeYsQEXhAWB7QoAdewMvJ3Yh+XIUmPPOPA9gA0t4K/wolZNUP9GEuPBd6HK5gCjCihVyLhQkRlnNCCoAqIJeRc1H+qVUJcwB0tg2CBA3EPyAS85Yg0CCbSzEPF9uvdVAaYdEKCVARYB2Hu8bMIXkiIHoJbDZvogKtKD6wCt0HQ/6dDOAyriUQPIpL1OQ1IDHgiJ49txp6al5jM2wEyihQ3p87wN8EtCRouxBuB6wtFVAI21s0xNGvdjIG9JYJGhSR4fx8DdCQCh+nycvtCI9axeBUC0zMzGaHWnGZtBqlAb9j66YKHHxyvJHgj/zR8sWIzPNyodoFnDApT7dzrO/Vf+C7O+DFpsrLO1EPBGAPOVKC6ssKhwTaBeiziGOqlzAEtKORpkkZXE65Dm2npoB7VuJWcORi0X2q2WijKAFTho2gBiujNWBagLFI4DE+C06lgxkNaZ/3FdA8TqZRIZJUts/rZaB05/aHdmiIAVp509OmjaqNPvxLNboC6A1zofmNxVbWh3gLROW+PaupZZLgF78SkcyGHUctuz3aq4ieGmbDGXeuu55LAQ3KZAYLbOB4ctgPcTLVmCi+Q2KinkNIm2KzahjvuND6BEJ9dgMAvN164eNwFaW3FGoUwtGBmwXYBhJwbmbcVr+9YSFoQSBzTEJlqT+h15BYdxEwezmC5/AE8Ca/FmUy4X5epU6MuoV7YS8DLAldCXcY5NA8NhF1J2EsihVig6VELPd8TwKmmdeUf4oecjQAkoWWKTtoWy2AE00JqsTBpZ9C00vZfCJeXKydUpJSlsLFu9lwQiCg4Z05LAcJMVZzALH7CaVDQCdii6UDHmusItKPGUjZr/pM+3iA7Gu7MnCgH4EByk+34HkZvtH+eG9z9Aofv1PxJ2B27j00qlAAAAAElFTkSuQmCC');
+  --i-money:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgAgMAAACf9p+rAAAADFBMVEUAAAAAAAAAAAAAAAA16TeWAAAABHRSTlMA/1Wq/MSxkAAABEpJREFUeNpllk9oHUUcxz/72/Vl0yTwhFpCG8piU0iNxYD1JrL2UEqrIdC89OLhoR56DILQg9CJiAT18A6teBAJ3goegigEFRmkQv1zCMTEHtqyoMbWBlzta7Npdmc9zO6+fXEuy+xn5zc7v9/3OzMuZZNvtidnX9Rl16nerylAjqmyX4I1BWBul323eB7/havbHbWWTl/rCyXneD8Ahs4wqeqhjnAoAHiwwg0Y1CWQqcGO/eJ+O1OkSyUY4tVy0mniWqjFgbAEWbTZA65+vVonP+e6AuKEPZCHnQp0DlJr840SiJ6pA5OrAgzUI0EWRgUYE/paJy7A/J1+cLOcQ+t+4AB44OR9rwdfKhc47PUBryrUhF+UptXSQLeKd2XS/q0zy73ebAK6t4qAGnDLuX13qlkHppzbG12kDrwEwIckTqNeNCFoAhxXECXA8wCsIMRtgKWYAHxGdgH4GEGFgKs2aSpJWTRF/YTvAPbty38KdO78poNlgEuIZAATj4fvoQxvyEdbAKESxwdYmrmIC6vsPNwFCEIxKYAKH8gE3FJTmQGIlecnAOGk+uEqmGcTcQCis54XACwNEQEk5A0AP5JkFWB1ChAFDHcBuohNgXcHGNDAqE2kL00F8CgtkxdHAOJJpAEyF/jscKWMPOEJ++E6jLRaGtZtf1YKly6ADx0oiiuFCF0DenTUA2XJgpy0Qvbh7csbAs0ihOQA8kUXyf3sXYgOKwAtCpC1pQAHGAd/+1cFGAEYUqySO4lds4nrPtdgLgDkNwBQVjvuIhi2RgHWOAQgBmAUQJO1K3tQM1MMaU/u0iOZYhcKWh9hTkyYaoSy4M8IgO9RMHS9NsK8qQFMGOKeKfarBeChYhm5AQoaMFONyI6riPwtUJpUzobASfkWwDztIy5oRXC3Xf8rSclM+1gv7ZeKCmYC4dZWBlYDGEGVpe3AGGhVBHrOftECWT9PKQb3FYkVgJuDOXEXCO2KUomCsua2NZcASMRvAnjdEkQxwDCSRoC17rYG0mGAJJDEBwrrAkgCEKyKeAA6ZAPgCpkD0FSuc3QDuPfh1c3pa4x4p358agPYPSDGBdDLH3ALrrM5kANoJbwAEP+tJ1CixvOttEgEBwCc1nmuaHeO9VYIuLN4/AWQ49A5hDAzpYGGX4lBXyDCwO0cIO1WYCeEwE/IbhbrLcG/YJOzWji0pqs08srtLdQIPJPn2wA8djoujOeABw/n7BabYLcNaDQqMfRv+2NdK1Q5xxyQt5grdG9DHm2xp7VUEaq95/xwCtBM+sG4FEr83fSDeb8AO3nfT7k6KOxj9G4diFOeg8SNvtPuUaV2k9dOSEfP94wTjvXACXuO2pRc3Kmmd4ODpXGikAd8UoLPaZbXD6PJd/efsi4e6bqX61a7xR8RwNBpJvouLLm7/+uZ175a+Ycj7+y5+3xpfTH46d67z8vWe0/+77aE3G9zrNyG4T+3vXSxNybMBwAAAABJRU5ErkJggg==');
+  --i-team:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABQAgMAAACbjJgGAAAADFBMVEUAAAAAAAAAAAAAAAA16TeWAAAABHRSTlMA/6pVQuKjbwAAA85JREFUeNqNlU9sG0UUh7+dXTeu48Q+JA00ETKVAkFIaIsapNA0HppLb/iS1NQ59MAhqJUaEIcKgbIqh0qogiJhFAkOOZRwJBekXiKNi1EQh+JDTCtxMVKs0ibQdTDBdna9HNa14z+VmMNq33w7782+md970BqD6/Qe6flDht56nSzFT/zctETLUez41Ye9nOWTMH6+e35qXoGevtzpSowdlwNL7vsPVccCLYWenlcUZWfwIifuLK8w0WNX5ltT7nq5G2z2JfYK3/b4j8zbcDfeAwgJ7uc9QMf4n+DmU4BQvYCEvthTVowleoJ+3pOEu4Dp1K79iN21QkMGHwzhOl3ZtfX93QSKTqDZEXdZknUOuRpcB1wiLMBtUzYumIC+NQWcy1k5RLQEDF6/BQIy8S8VTAcVeNES6NczswB8rafPw4h2EQLWFuTn1WsAJBicsxjnwtx34ywg5tYJgECHvds2BXXA2klRpn80AQqBF42oMvHVb7RLt7xLMYjqtqEw8KJHVikeW+dlyRQ7OEosGgoBuTcqYQLvCAs2rTH9hhmbKYMgKGsfOqNrbx4FmKq9mrX3rmgmAkcinQQTMYC9X2IXbBfNBgKkkgE45qdoIEniWJEEApMPKiac9cHfi4QfXyGMoMQps4SoNI9+2g0zDYwAIwwswbivmi1gC8EGsEElim4+AmAWmEWQBbKYFqHQZxIgAkSaoAQTz49FW8CgDJQpwe8WBkAOyCH0ZhU4CxkAFKCEFwUvRgStArYEDAVGA+SIKMMGJ9oC4RyEYWs1p8AzgLIJZVM4EhxJ9Z9l8INoNmj2E1C/uQB+EB8YSF8bo4AfxAVchAmcbN5xzwDCQJgXgBdbIhkG7gMrDAFDLRCQvrnVSPJ0QwtoicZBiCyQ1Z+1ALiMZzSyKAwgGxoqAPA6ZHwA90BPjv/g63XcIiAJAPfETArq757xv9q2cWLkFMWPRLWWqkfuiH0LoLqLsAcsq7i0IPa2a4t/BPspANRP44bOPfPS0khCsLm9e6ow8YoNk/Cp4uBIenfkCz8PmvyVJAQkRy/qKfAactZ47pruWjhRapVQALQnOvf+DYYo4Bm4Z1YKh7vBwczjunefnX1+K31/uB5NkmehEaS9ZOgf61ULJ0ql0AZynwTrfhDNbADDf/60Y/x1ABm89npVRUU3wmDLcK4N1JeJU14iODbRUa+ymqPpu5SrMasdOIZt/Hka7XCX8y9HWg2rvNJkc8bfFTG1E5fDqWBX3b171Q2SeXDD6i7+c0mS+R5tkEd5NxHq2YUDc7J3J9G/ajP/A4m2TjEWq/jEAAAAAElFTkSuQmCC');
+  --i-game:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEcAAABgAgMAAAAyd4cCAAAADFBMVEUAAAAAAAAAAAAAAAA16TeWAAAABHRSTlMA/1Wq/MSxkAAAAiZJREFUeNq1lbFrFEEUxr+ZXXN72dx5yGEsFK4JCFpccygEzB42FikORGwCES2vuX9AbwRrSSHBMsSkuTSXTqusf4A2CSJpTDTC4YW4IZ7Z4ObWYmf2Zt+AKJhpZt5v3/vmvd0PFpCrNqdOXO2VE18ebbm7+ftdZFfNt+YImgQWCdoqNCbl0ZL7gXUhONDk87PA7vz6PbhLqgkbCAEAQVqYe+Na34IP7eubH5V2wQcKLYA39O5xtDAaaCOOeyo6H8chWH4WQNNLnt8F0MRUO44HcmI+H8eDFg+eMnZJFR4yVuzxNpns9Bm/QxBe2z4AdDoAALY6eoX9NS3NBoCfHRntdhU6ZboYh7H+E9oQFFmLAUXjzr5mAABA+Ki8QlDFu/g3NwpBtXY+b9Gs6CiiWbHodwnCtT/NeA4No4m6jJwUReVAWihFMaQDPI/KM5QUYvDkF7RTr+6XAADVh7fT7uvvE+OI7wr9epJobd/YPtNPm6BQjz6ZWbdGxpQutNZSVFNWddPCihJeUllWboU2MWYbfdkPDBT6/zIQT67WkevfpChaNwpP9hyKhsLQgvAoYk6Xoomxno5aOSC6InS0VwSOxVUd1WeMgRYiA+1kx654QGkibY4DqL4EZqb1LDY+BKLnOnLYW6D6ZST2AgV/Sh+0zMl18kZRpehHdZki9vUxRUPvcgbZAJpn6GiDCBN51rsBKTu0i5tZw1mvkl+Avvr8WGQJ838DWCiGZHCpHzMAAAAASUVORK5CYII=');
+  --i-story:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAABgAgMAAADtOf0dAAAADFBMVEUAAAAAAAAAAAAAAAA16TeWAAAABHRSTlMA/6pVQuKjbwAAAsNJREFUeNrt1rGLHGUYx/HPvLuJCzlyW1xMEZBFORAMsiBWok5j6qDuKcb2RHPN/QlDCm0PQRFtguhpNMoVFhZCXkksNM2BBouILHigxBQrnriamR2Lmdndy120tchUz/vl4eF5fu/zPO8w+x6cs8Oc/fAdeHkHbg9fQHhxCh7N0BdMUI6nfBixLrh1QJQtQT+StKYoprQWBMNIMoEBZCnlWAjpDxRgBaQ8ksTwgL8y0liHaSWEnnfq/Kd8koAi/Jgen/dXMNlJXg5FtoRuv9ZtoY2vJ2nQy9Ad4SbyNiYdwTZsj3AZ+S7sCg630F7AJfS7iBuCPyYp7ZxwKWPUJcl6Anrs5vzkOqNtOpX+nRwt1v1NxMkegXxMKPnMEWLGcFTxQFHyp/OVnFnFQxkROUcLrZgRKNKMLPI4ZWCSpNW9Z91KoCXKgvak7odeB32WWGiOAd+VlUBXyDtstWs+nlS51fJkw5qXsioCfYLY9Fs20s65zKjrSJj24emhcc7rjIbGyZQPK4Gq6oynPO9LyqaritGe1nuOAdf2teRNBjy2r/+XwFf/NRewPDj7BXwPT1wYPI8Ex1KSt7uw+GqkvDiLU65u4eipuC/+ZtR6be88PnRjQPmW+yODDz5pePTlyqenFef6Dq2ttGv/1hsZijOZb4XNFMlKFByOsy3wSp3EecHJZiB2HE9rOxcMmxS+8WxjjgVOZM0E1e7hcwLb6W26FLv/tk/u8rv8/83jtbMfN0tk8caFZ2b+v360+kJE6/1Taxen/incenPL0ae35uP0qmHbVI91B21cvWrx+ppSZOWpLknF8du9rXe3OPRSenuexZkNhzfTA/K/z+qBdRU/pwfXe2XObnNsUL2kH7Lcb/4Mgu7swdSfes/th1Qyvx+K5nDCTmOuz1ws97nnvf35/DJdunv576lk46ArerLMZ4d/AHcI3gwL9HcXAAAAAElFTkSuQmCC');
   --max:1160px;
   --gap:clamp(1.25rem,4vw,3.5rem)
 }
@@ -191,6 +197,29 @@ h2.sh.lt{color:var(--white)}
 .modal-row{display:flex;gap:.7rem}
 .modal-cancel{font-size:.88rem;font-weight:600;color:var(--graphite);background:none;border:none;cursor:pointer;padding:.75rem 1rem}
 
+
+/* ── TYPE: Space Grotesk (headings/labels) + Lato (body) ── */
+.btn,.st-tag,.st-h1,.st-pillar-t,.st-pillar-n,.qz-pillar-tag,.qz-count,.qz-back,.qz-restart,
+.rs-lbl,.rs-score-num,.rs-score-of,.rs-band,.rs-bar-name,.rs-bar-score,.rs-callout-lbl,.rs-cta-lbl,
+.rs-cta-title,.modal-title,.lbl,h2.sh{font-family:var(--font-head)}
+.qz-question{font-family:var(--font);font-weight:400;font-size:clamp(1.3rem,2.8vw,1.7rem);line-height:1.5;letter-spacing:-.005em}
+
+/* ── PILLAR ICONS ── */
+.ic{display:inline-block;background:var(--green);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;flex-shrink:0}
+.ic.mission{--ic:var(--i-mission)}.ic.money{--ic:var(--i-money)}.ic.team{--ic:var(--i-team)}.ic.game{--ic:var(--i-game)}.ic.story{--ic:var(--i-story)}
+.st-pillar-n .ic{width:22px;height:22px;background:var(--green-mid)}
+.qz-pillar-tag{display:inline-flex;align-items:center;gap:.5rem}
+.qz-pillar-tag .ic{width:15px;height:15px}
+
+/* ── HORIZONTAL 1–5 RATING SCALE ── */
+.qz-options{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
+.qz-opt{flex-direction:column;justify-content:flex-start;text-align:center;padding:1.2rem .4rem 1rem;gap:.4rem;font-size:inherit}
+.qz-opt-num{font-family:var(--font-head);font-size:1.7rem;font-weight:700;line-height:1;color:var(--black)}
+.qz-opt-lbl{font-size:.78rem;line-height:1.3;color:var(--graphite);font-weight:400}
+.qz-opt.sel{background:var(--green);border-color:var(--green)}
+.qz-opt.sel .qz-opt-num,.qz-opt.sel .qz-opt-lbl{color:var(--white)}
+@media(max-width:600px){.qz-opt{padding:1rem .2rem .8rem}.qz-opt-num{font-size:1.35rem}.qz-opt-lbl{font-size:.66rem}}
+
 /* ── PRINT (download-as-PDF view) ── */
 @media print{
   #start,#quiz,.rs-actions,.rs-retake,.modal-overlay{display:none!important}
@@ -226,39 +255,39 @@ h2.sh.lt{color:var(--white)}
   <div class="st-wrap">
     <div class="st-tag">20 Questions · About 7 Minutes</div>
     <h1 class="st-h1">The Program Ready<br><span>Scorecard</span></h1>
-    <p class="st-sub">Find out where your program stands across the five pillars that determine whether you're in control of your capital program — or reacting to it. No email required to see your results.</p>
+    <p class="st-sub">Find out where your program stands across the five pillars that determine whether you're in control of your capital program — or reacting to it.</p>
     <button class="btn btn-grn" id="startBtn" style="font-size:.88rem;padding:.95rem 2.2rem;margin-bottom:2.75rem">Start the Scorecard →</button>
     <div class="st-pillars">
       <div class="st-pillar">
-        <span class="st-pillar-n">01</span>
+        <span class="st-pillar-n"><span class="ic mission"></span></span>
         <div class="st-pillar-body">
           <div class="st-pillar-t">Mission</div>
           <p class="st-pillar-d">What you're actually trying to accomplish — documented, not assumed.</p>
         </div>
       </div>
       <div class="st-pillar">
-        <span class="st-pillar-n">02</span>
+        <span class="st-pillar-n"><span class="ic money"></span></span>
         <div class="st-pillar-body">
           <div class="st-pillar-t">Money</div>
           <p class="st-pillar-d">Real markups, real contingency — an owner-controlled budget, not a guess.</p>
         </div>
       </div>
       <div class="st-pillar">
-        <span class="st-pillar-n">03</span>
+        <span class="st-pillar-n"><span class="ic team"></span></span>
         <div class="st-pillar-body">
           <div class="st-pillar-t">Team</div>
           <p class="st-pillar-d">Clear ownership and documented process — so nothing stalls waiting on one person.</p>
         </div>
       </div>
       <div class="st-pillar">
-        <span class="st-pillar-n">04</span>
+        <span class="st-pillar-n"><span class="ic game"></span></span>
         <div class="st-pillar-body">
           <div class="st-pillar-t">Gameplan</div>
           <p class="st-pillar-d">A sequence pressure-tested against funding, timelines, and the calendar.</p>
         </div>
       </div>
       <div class="st-pillar">
-        <span class="st-pillar-n">05</span>
+        <span class="st-pillar-n"><span class="ic story"></span></span>
         <div class="st-pillar-body">
           <div class="st-pillar-t">Story</div>
           <p class="st-pillar-d">Consistent communication that keeps public trust ahead of program complexity.</p>
@@ -277,7 +306,7 @@ h2.sh.lt{color:var(--white)}
     <div class="qz-progress-track"><div class="qz-progress-fill" id="progressFill"></div></div>
     <div class="qz-meta">
       <span class="qz-pillar-tag" id="pillarTag">MISSION</span>
-      <span class="qz-count" id="questionCount">Question 1 of 15</span>
+      <span class="qz-count" id="questionCount">Question 1 of 20</span>
     </div>
     <div class="qz-question" id="questionText"></div>
     <div class="qz-options" id="optionsContainer"></div>
@@ -361,235 +390,39 @@ h2.sh.lt{color:var(--white)}
 <script>
 /* ════════════════════════════════════════════════════════════
    QUESTION DATA — 20 questions, 4 per pillar, 5 pillars total
-   Each option scores 1 (weakest) to 5 (strongest)
+   Each statement is rated 1 (weakest) to 5 (strongest)
 ════════════════════════════════════════════════════════════ */
 const QUESTIONS = [
   // ── MISSION ──
-  {
-    pillar: 'Mission',
-    text: "Do your Superintendent, CBO, and Facilities Leadership define program success the same way — with identical, documented priorities?",
-    options: [
-      { text: "No — each leader has a different sense of what success looks like.", score: 1 },
-      { text: "Loosely aligned, but priorities have never been put on paper.", score: 2 },
-      { text: "There's general agreement, but it hasn't been formally shared or recorded.", score: 3 },
-      { text: "Mostly aligned, with one or two gaps in documentation.", score: 4 },
-      { text: "Yes — shared priorities are documented and everyone points to the same thing.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Mission',
-    text: "Has leadership physically walked every campus with principals and site staff to verify what the master plan still gets right — and what has changed on the ground?",
-    options: [
-      { text: "No — the master plan hasn't been tested against current conditions on any campus.", score: 1 },
-      { text: "A few campuses have been informally reviewed, but nothing was documented.", score: 2 },
-      { text: "Some campuses have been walked, but the reviews weren't comprehensive.", score: 3 },
-      { text: "Most campuses have been reviewed with site staff; a few are still pending.", score: 4 },
-      { text: "Yes — leadership has walked every campus with principals and site staff, and findings are documented.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Mission',
-    text: "Have site staff and community input directly shaped your program priorities — with both areas of consensus and formal disagreement on record?",
-    options: [
-      { text: "No — decisions were made without formal input from site staff or the community.", score: 1 },
-      { text: "Some conversations happened, but nothing was recorded or systematically collected.", score: 2 },
-      { text: "Input was gathered from some groups; it was considered but not formally documented.", score: 3 },
-      { text: "Input from most stakeholders is documented; areas of disagreement weren't fully captured.", score: 4 },
-      { text: "Yes — site staff and community input shaped priorities, and both consensus and disagreement are formally recorded.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Mission',
-    text: "If your Superintendent or key leadership turned over tomorrow, could a successor immediately execute the program from documented commitments and historical reasoning alone?",
-    options: [
-      { text: "No — most of the program's rationale lives only in people's heads.", score: 1 },
-      { text: "Unlikely — a new leader would spend months rebuilding context.", score: 2 },
-      { text: "Partially — key decisions are captured, but not comprehensively.", score: 3 },
-      { text: "Mostly — there's solid documentation, with a few meaningful gaps.", score: 4 },
-      { text: "Yes — documented commitments and historical reasoning are fully in place for any successor.", score: 5 }
-    ]
-  },
+  { pillar: "Mission", item: "Leadership Alignment", text: "The Superintendent, Assistant Superintendents, and Facilities Leadership share identical, documented priorities and define program success the same way." },
+  { pillar: "Mission", item: "Campus Walks", text: "Leadership has walked every campus with principals and site staff to verify what the master plan still gets right and what has changed." },
+  { pillar: "Mission", item: "Documented Stakeholder Input", text: "Site staff and community input have directly shaped priorities, with areas of both consensus and disagreement formally recorded." },
+  { pillar: "Mission", item: "Transition Durability", text: "If leadership turned over tomorrow, a successor could immediately execute the program using documented commitments, criteria, and historical reasoning." },
   // ── MONEY ──
-  {
-    pillar: 'Money',
-    text: "Does a dynamic financial model prove that your available and projected funds will cover every planned project through final closeout?",
-    options: [
-      { text: "No — we don't have a model that links funding to full program completion.", score: 1 },
-      { text: "We have rough numbers, but nothing that tests affordability to closeout.", score: 2 },
-      { text: "A model exists, but it doesn't project all the way through final closeout.", score: 3 },
-      { text: "We have a model, but it's not updated when program conditions change.", score: 4 },
-      { text: "Yes — a dynamic model proves full coverage from now through final closeout.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Money',
-    text: "Does your entire program budget live in one place — covering construction, escalation, soft costs, owner costs, staffing, and contingencies?",
-    options: [
-      { text: "No — the budget is scattered across separate project spreadsheets.", score: 1 },
-      { text: "Most of it's in one place, but soft costs and owner costs are tracked separately.", score: 2 },
-      { text: "One file exists, but it's not fully comprehensive or current.", score: 3 },
-      { text: "One file covers most of it, with a few categories tracked elsewhere.", score: 4 },
-      { text: "Yes — one living file covers every cost category, updated and accurate.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Money',
-    text: "Do your project budgets automatically adjust for compounding escalation whenever target construction dates move in the master schedule?",
-    options: [
-      { text: "No — escalation is applied as a fixed percentage, not tied to actual schedule movement.", score: 1 },
-      { text: "We know escalation is an issue, but it's not dynamically modeled.", score: 2 },
-      { text: "Escalation is modeled on some projects, but isn't linked to the master schedule.", score: 3 },
-      { text: "Most budgets adjust for escalation; a few projects still use static assumptions.", score: 4 },
-      { text: "Yes — every project budget automatically adjusts for escalation when its construction date moves.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Money',
-    text: "Do cash flow projections show exactly when bond sales and state matching funds must arrive to prevent project delays or deficits?",
-    options: [
-      { text: "No — we don't have cash flow projections linked to funding timing.", score: 1 },
-      { text: "We know funding timing is important, but we haven't mapped it out precisely.", score: 2 },
-      { text: "Some funding timing is projected; it's not tied to specific project milestones.", score: 3 },
-      { text: "Most funding timing is mapped; a few key dates aren't fully modeled.", score: 4 },
-      { text: "Yes — projections show exactly when bond sales and state funds must arrive to cover program cash flow.", score: 5 }
-    ]
-  },
+  { pillar: "Money", item: "Total Program Affordability", text: "A dynamic financial model proves whether available and projected funds will cover every planned project through final closeout." },
+  { pillar: "Money", item: "Unified Command Center", text: "The entire program budget lives in one living file covering all construction, compounding escalation, soft costs, owner costs, staffing, and contingencies." },
+  { pillar: "Money", item: "Schedule-Linked Escalation", text: "Project budgets automatically adjust for compounding escalation whenever target construction dates move in the master schedule." },
+  { pillar: "Money", item: "Cash Flow and Funding Timing", text: "Cash flow projections demonstrate exactly when bond sales and state matching funds must arrive to prevent project delays or deficits." },
   // ── TEAM ──
-  {
-    pillar: 'Team',
-    text: "If your Facilities Director or a key consultant left tomorrow, would the program maintain momentum — or would institutional records and history walk out the door with them?",
-    options: [
-      { text: "Almost everything would stall — most knowledge isn't written down.", score: 1 },
-      { text: "A lot would be lost. We'd spend months rebuilding context.", score: 2 },
-      { text: "Some would stall, but we'd manage — key documents exist.", score: 3 },
-      { text: "Most processes are documented, with a few critical gaps.", score: 4 },
-      { text: "Nothing critical would be lost — records and institutional history are fully documented.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Team',
-    text: "Are your workflows for contracts, board approvals, invoices, and project handoffs documented with defined steps and clear ownership?",
-    options: [
-      { text: "No — these processes aren't documented and vary depending on who's available.", score: 1 },
-      { text: "Some informal documentation exists, but most workflows rely on individual memory.", score: 2 },
-      { text: "SOPs exist for some workflows, but they're incomplete or inconsistently used.", score: 3 },
-      { text: "Most workflows are documented; a few still rely on informal habits.", score: 4 },
-      { text: "Yes — all key workflows have defined steps and clear ownership, and the team follows them consistently.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Team',
-    text: "Does your capital team have dedicated, recurring time for planning, risk review, and job walks — or does reactive work consistently crowd that out?",
-    options: [
-      { text: "Reactive work is constant — planning time gets cancelled or never happens.", score: 1 },
-      { text: "We try to protect planning time, but it's frequently lost to urgent requests.", score: 2 },
-      { text: "Protected time exists on paper, but it's not consistently held.", score: 3 },
-      { text: "Planning time mostly happens — occasionally disrupted during heavy periods.", score: 4 },
-      { text: "Yes — dedicated planning, risk review, and job walk time is protected and consistent.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Team',
-    text: "Can district staff open and review live budgets, schedules, and contracts anytime — without waiting for a consultant report?",
-    options: [
-      { text: "No — the consultant controls access and staff have to request data each time.", score: 1 },
-      { text: "Staff can get data, but it requires the consultant to pull and format it.", score: 2 },
-      { text: "Some data is accessible directly, but key documents still go through the consultant.", score: 3 },
-      { text: "Most information is accessible to district staff; a few critical items still require the consultant.", score: 4 },
-      { text: "Yes — district staff can open and evaluate live budgets, schedules, and contracts anytime, without waiting.", score: 5 }
-    ]
-  },
+  { pillar: "Team", item: "Operational Continuity", text: "If the Facilities Director or a key consultant left tomorrow, the program would maintain momentum without losing institutional records or history." },
+  { pillar: "Team", item: "Documented Procedures", text: "Workflows for contracts, board approvals, invoices, and handoffs have defined steps and clear roles rather than relying on informal habits." },
+  { pillar: "Team", item: "Protected Focus Time", text: "The capital team maintains dedicated, recurring time for planning, risk mitigation, and job walks without being consumed by reactive meetings." },
+  { pillar: "Team", item: "Direct Information Control", text: "District staff can open, review, and evaluate live budgets, schedules, and contracts anytime without waiting for a consultant report." },
   // ── GAMEPLAN ──
-  {
-    pillar: 'Gameplan',
-    text: "Does your master schedule link design, DSA review, bidding, construction, and move-in milestones — with real dependencies driving the sequence?",
-    options: [
-      { text: "No — we have project timelines, but nothing linking the full program in sequence.", score: 1 },
-      { text: "A rough timeline exists, but it doesn't reflect real dependencies.", score: 2 },
-      { text: "Dependencies are partially mapped, but the schedule isn't fully integrated.", score: 3 },
-      { text: "Most dependencies are linked; a few milestones are still placeholder estimates.", score: 4 },
-      { text: "Yes — a comprehensive dependency-driven schedule covers every phase for every project.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Gameplan',
-    text: "Has project sequencing been stress-tested against school calendars, student safety, campus operational capacity, and seasonal weather windows?",
-    options: [
-      { text: "No — we set a sequence that looked reasonable and moved forward.", score: 1 },
-      { text: "We thought through the sequencing, but no formal testing was done.", score: 2 },
-      { text: "Some sites were tested; others were sequenced based on assumptions.", score: 3 },
-      { text: "Most sequencing has been stress-tested; a few sites still have untested assumptions.", score: 4 },
-      { text: "Yes — every project's phasing has been tested against calendars, capacity, safety, and weather.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Gameplan',
-    text: "Have principals and operational leads reviewed and signed off on construction logistics, phasing plans, and enrollment capacities for their sites?",
-    options: [
-      { text: "No — principals weren't involved in phasing decisions.", score: 1 },
-      { text: "We've had informal conversations, but nothing was formally reviewed or signed off.", score: 2 },
-      { text: "Some principals have reviewed the phasing; others haven't been engaged.", score: 3 },
-      { text: "Most principals have reviewed and provided input; formal sign-off is still pending at a few sites.", score: 4 },
-      { text: "Yes — every principal and operational lead has reviewed and signed off on logistics, phasing, and capacity.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Gameplan',
-    text: "Are supporting projects — utility upgrades, interim housing, off-site improvements — budgeted and scheduled before design starts on the main scope?",
-    options: [
-      { text: "No — supporting projects are usually identified after design is underway.", score: 1 },
-      { text: "We're aware of them, but they're not formally budgeted until they become urgent.", score: 2 },
-      { text: "Some are captured; others surface as surprises during construction.", score: 3 },
-      { text: "Most are identified and budgeted; a few still get missed.", score: 4 },
-      { text: "Yes — every supporting project is budgeted and scheduled before the main design starts.", score: 5 }
-    ]
-  },
+  { pillar: "Gameplan", item: "Master Schedule", text: "The district maintains a comprehensive program schedule linking design, DSA and agency reviews, bidding, construction, and move-in milestones." },
+  { pillar: "Gameplan", item: "Operations and Phasing", text: "Project sequencing is stress-tested against school calendars, student safety, campus operational capacity, and seasonal weather windows." },
+  { pillar: "Gameplan", item: "Site Sign-Off", text: "Principals and operational leads have reviewed and signed off on construction logistics, phasing plans, and enrollment capacities for their sites." },
+  { pillar: "Gameplan", item: "Supporting Project Scope", text: "Supporting and enabling projects, such as utility upgrades, interim housing, and off-site improvements, are budgeted and scheduled before design starts." },
   // ── STORY ──
-  {
-    pillar: 'Story',
-    text: "Does meaningful program progress reach your board and community on a consistent schedule — before anyone has to ask?",
-    options: [
-      { text: "No — we report when something goes wrong, or when someone asks.", score: 1 },
-      { text: "Occasionally, but we're mostly reactive to board questions.", score: 2 },
-      { text: "We share updates sometimes, but on no consistent cadence.", score: 3 },
-      { text: "Fairly regularly, but not on a fixed, predictable schedule.", score: 4 },
-      { text: "Yes — progress and milestone wins go out consistently, before anyone has to ask.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Story',
-    text: "Does your district follow a predictable reporting schedule — maintaining a consistent cadence through both quiet periods and active construction phases?",
-    options: [
-      { text: "No — reporting happens when there's something to announce or when someone asks.", score: 1 },
-      { text: "We report during active construction, but go quiet between major milestones.", score: 2 },
-      { text: "A reporting schedule exists, but it's not consistently followed.", score: 3 },
-      { text: "The cadence is mostly consistent; it occasionally slips during quieter phases.", score: 4 },
-      { text: "Yes — a predictable reporting schedule is maintained regardless of construction activity.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Story',
-    text: "Do your public updates show how bond spending directly improved student environments and upheld the original ballot commitments?",
-    options: [
-      { text: "No — updates focus on construction activity, not outcomes for students.", score: 1 },
-      { text: "Student outcomes are mentioned occasionally, but not consistently tied to bond spending.", score: 2 },
-      { text: "Some updates connect spending to outcomes; others don't.", score: 3 },
-      { text: "Most updates make the connection; a few miss it.", score: 4 },
-      { text: "Yes — every public update shows how bond spending improved student environments and fulfilled ballot promises.", score: 5 }
-    ]
-  },
-  {
-    pillar: 'Story',
-    text: "Are post-mortems and lessons learned systematically recorded after projects — and applied to upcoming procurements and designs?",
-    options: [
-      { text: "No — once a project closes, we move on and repeat the same process.", score: 1 },
-      { text: "We talk about lessons learned, but nothing gets written down.", score: 2 },
-      { text: "Some lessons are recorded informally; they're rarely applied to future work.", score: 3 },
-      { text: "Post-mortems happen on most projects; lessons get applied inconsistently.", score: 4 },
-      { text: "Yes — every project closes with a post-mortem, and lessons are built into the next procurement.", score: 5 }
-    ]
-  }
+  { pillar: "Story", item: "Proactive Communication", text: "Meaningful progress and milestone wins reach the school board, site staff, and community consistently before anyone has to ask." },
+  { pillar: "Story", item: "Regular Reporting Cadence", text: "The district executes a predictable reporting schedule across quiet periods as well as active construction phases." },
+  { pillar: "Story", item: "Visible Student Outcomes", text: "Public updates illustrate how bond spending directly improved student environments and upheld original ballot commitments." },
+  { pillar: "Story", item: "Lessons Learned", text: "Project post-mortems and lessons learned are systematically recorded and applied to upcoming procurements and designs." },
 ];
+
+/* 1–5 rating scale shown under every statement (matches the Program Ready Framework) */
+const RATING_LABELS = ['Not in Place', 'Discussed or Early', 'Inconsistent', 'Established', 'Proven and Verifiable'];
+const PILLAR_ICON = { Mission:'mission', Money:'money', Team:'team', Gameplan:'game', Story:'story' };
 
 const PILLAR_ORDER = ['Mission', 'Money', 'Team', 'Gameplan', 'Story'];
 
@@ -602,9 +435,9 @@ const PILLAR_GAP_COPY = {
 };
 
 const SCORE_BANDS = [
-  { min: 20, max: 59, label: "At-Risk Program", desc: "Your program is largely undocumented and reactive right now. Most decisions are being made without a consistent owner framework \u2014 which is exactly the gap the Program Ready Scorecard is designed to surface." },
-  { min: 60, max: 84, label: "Emerging Foundation", desc: "Some of the right structures exist, but they\u2019re not yet consistent across all five pillars. That\u2019s normal at this stage \u2014 and it\u2019s where programs start to slip if left unaddressed." },
-  { min: 85, max: 100, label: "Program Ready", desc: "Your program is in genuinely good shape across all five pillars. The conversation from here is about sustaining that as conditions change, not building it from scratch." }
+  { min: 20, max: 59, label: "At-Risk Program", desc: "Work is getting done, but the owner-side operating framework is missing. Decisions are highly exposed to leadership turnover, budget shortfalls, and scope surprises." },
+  { min: 60, max: 79, label: "Emerging Foundation", desc: "Core elements exist, but specific blind spots create vulnerability under stress. A program might start strong, but could still hold long term risk." },
+  { min: 80, max: 100, label: "Program Ready", desc: "The essential controls are active and verifiable. Focus on continuous refinement and documenting standard operating procedures to protect continuity. Continue to build a unified budget command center." }
 ];
 
 /* ════════════════════════════════════════════════════════════
@@ -636,23 +469,35 @@ document.getElementById('startBtn').addEventListener('click', () => {
 ════════════════════════════════════════════════════════════ */
 function renderQuestion(){
   const q = QUESTIONS[currentQ];
-  document.getElementById('pillarTag').textContent = q.pillar.toUpperCase();
+  document.getElementById('pillarTag').innerHTML = `<span class="ic ${PILLAR_ICON[q.pillar]}"></span>${q.pillar.toUpperCase()}`;
   document.getElementById('questionCount').textContent = `Question ${currentQ + 1} of ${QUESTIONS.length}`;
   document.getElementById('questionText').textContent = q.text;
   document.getElementById('progressFill').style.width = (((currentQ) / QUESTIONS.length) * 100) + '%';
 
   const container = document.getElementById('optionsContainer');
   container.innerHTML = '';
-  q.options.forEach((opt, i) => {
+  RATING_LABELS.forEach((label, i) => {
+    const score = i + 1;
     const div = document.createElement('div');
-    div.className = 'qz-opt' + (answers[currentQ] === opt.score ? ' sel' : '');
-    div.innerHTML = `<span class="qz-opt-dot"></span><span>${opt.text}</span>`;
-    div.addEventListener('click', () => {
-      answers[currentQ] = opt.score;
+    div.className = 'qz-opt' + (answers[currentQ] === score ? ' sel' : '');
+    div.setAttribute('role', 'button');
+    div.setAttribute('tabindex', '0');
+    div.innerHTML = `<span class="qz-opt-num">${score}</span><span class="qz-opt-lbl">${label}</span>`;
+    const choose = () => {
+      answers[currentQ] = score;
       Array.from(container.children).forEach(c => c.classList.remove('sel'));
       div.classList.add('sel');
       document.getElementById('nextBtn').disabled = false;
-    });
+      // Auto-advance to the next statement; the last one keeps its "See My Results" button
+      if (currentQ < QUESTIONS.length - 1){
+        const fromQ = currentQ;
+        setTimeout(() => {
+          if (currentQ === fromQ){ currentQ++; renderQuestion(); }
+        }, 280);
+      }
+    };
+    div.addEventListener('click', choose);
+    div.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); choose(); } });
     container.appendChild(div);
   });
 
@@ -903,7 +748,7 @@ document.getElementById('modalSendBtn').addEventListener('click', () => {
   if (!r) return;
   const to = document.getElementById('modalEmailInput').value.trim();
   const subject = `Your Program Ready Scorecard Results: ${r.overallTotal}/100 \u2014 ${r.band.label}`;
-  let body = `OWNER INTELLIGENCE SCORECARD RESULTS\n\n`;
+  let body = `PROGRAM READY SCORECARD RESULTS\n\n`;
   body += `Overall Score: ${r.overallTotal} / 100 \u2014 ${r.band.label}\n${r.band.desc}\n\n`;
   body += `PILLAR BREAKDOWN\n`;
   PILLAR_ORDER.forEach(p => { body += `${p}: ${r.pillarAverages[p].toFixed(1)} / 5\n`; });
