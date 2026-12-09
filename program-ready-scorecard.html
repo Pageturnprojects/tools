@@ -220,6 +220,88 @@ h2.sh.lt{color:var(--white)}
 .qz-opt.sel .qz-opt-num,.qz-opt.sel .qz-opt-lbl{color:var(--white)}
 @media(max-width:600px){.qz-opt{padding:1rem .2rem .8rem}.qz-opt-num{font-size:1.35rem}.qz-opt-lbl{font-size:.66rem}}
 
+
+/* ── BOLD REFRESH (matches the Program Ready Framework document) ── */
+.btn{text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;font-weight:700}
+
+/* start screen: left-aligned, oversized type, numbered pillar rows */
+.st-wrap{max-width:1000px;text-align:left}
+.st-h1{font-size:clamp(3rem,9.5vw,6.6rem);line-height:1;letter-spacing:-.035em;margin-bottom:2rem}
+.st-sub{margin:0 0 2.75rem;max-width:620px;font-size:1.25rem;color:rgba(255,255,255,.7)}
+.st-pillars{max-width:none;margin:0 0 3rem;counter-reset:p;padding:.75rem 2rem;border-top:4px solid var(--green)}
+.st-pillar{counter-increment:p;align-items:center;gap:1.5rem;padding:1.25rem 0}
+.st-pillar::before{content:counter(p,decimal-leading-zero);font-family:var(--font-head);font-size:clamp(2.2rem,5vw,3.4rem);font-weight:300;line-height:1;color:rgba(255,255,255,.22);width:4.2rem;flex-shrink:0}
+.st-pillar-n{border-radius:0;width:46px;height:46px}
+.st-pillar-n .ic{width:26px;height:26px}
+.st-pillar-t{font-size:1.35rem;letter-spacing:-.02em}
+.st-pillar-d{font-size:.95rem;color:rgba(255,255,255,.55)}
+@media(max-width:600px){.st-pillar::before{width:2.6rem}.st-pillar-n{display:none}.st-pillars{padding:.5rem 1.2rem}}
+
+/* quiz: dark pillar tab bar, big item heading, heavy scale */
+.qz-tabs{background:var(--black)}
+.qz-tabs-in{max-width:720px;margin:0 auto;padding:0 var(--gap);display:flex}
+.qz-tabs span{flex:1;font-family:var(--font-head);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.38);padding:1.05rem .25rem .9rem;border-bottom:4px solid transparent;white-space:nowrap}
+.qz-tabs span b{font-weight:700;margin-right:.35rem}
+.qz-tabs span.done{color:var(--green-mid);border-bottom-color:rgba(111,127,116,.45)}
+.qz-tabs span.cur{color:var(--white);border-bottom-color:var(--green-mid)}
+@media(max-width:600px){.qz-tabs span{font-size:0;padding:1rem 0 .85rem;text-align:center}.qz-tabs span b{font-size:.8rem;margin:0}}
+.qz-wrap{padding-top:3rem}
+.qz-progress-track{height:6px;margin-bottom:2.25rem}.qz-progress-fill{height:6px}
+.qz-pillar-tag{border-radius:0;background:var(--black);color:var(--white);border-color:var(--black)}
+.qz-pillar-tag .ic{background:var(--green-mid)}
+.qz-item{font-family:var(--font-head);font-size:clamp(2rem,5vw,3.1rem);font-weight:700;line-height:1.06;letter-spacing:-.03em;color:var(--black);border-top:4px solid var(--black);padding-top:1.4rem;margin-bottom:1rem}
+.qz-question{font-size:clamp(1.1rem,2.2vw,1.3rem);line-height:1.65;color:var(--graphite);margin-bottom:2.25rem;max-width:620px}
+.qz-opt{border:2px solid var(--black);padding:1.5rem .4rem 1.25rem}
+.qz-opt:hover{border-color:var(--black);background:var(--green-light)}
+.qz-opt-num{font-size:2.3rem;font-weight:700}
+.qz-opt-lbl{font-size:.8rem;font-weight:500}
+.qz-opt.sel{background:var(--green);border-color:var(--black)}
+@media(max-width:600px){.qz-opt-num{font-size:1.6rem}}
+
+/* results: oversized score, heavy bars, dark callout, loud retake button */
+.rs-hero{text-align:left;padding:5rem 0 4rem;border-bottom:8px solid var(--green)}
+.rs-hero-in{max-width:var(--max);padding:0 var(--gap)}
+.rs-score-num{font-size:clamp(5.5rem,17vw,10.5rem);letter-spacing:-.05em}
+.rs-score-of{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:300}
+.rs-band{font-size:clamp(2rem,5vw,3.4rem);margin:.5rem 0 1.25rem;letter-spacing:-.03em}
+.rs-band-desc{margin:0;max-width:640px;font-size:1.15rem;color:rgba(255,255,255,.7)}
+.rs-radar-box{border:2px solid var(--black)}
+.rs-bar-name{font-size:1.2rem;letter-spacing:-.01em}
+.rs-bar-track{height:16px}.rs-bar-fill{height:16px}
+.rs-callout{background:var(--black);border:none;border-left:8px solid var(--green);padding:2.5rem 2.75rem}
+.rs-callout-lbl{color:var(--green-mid)}
+.rs-callout-body{color:rgba(255,255,255,.88);font-size:1.15rem}
+.rs-cta{border:none;border-top:8px solid var(--black)}
+.rs-cta-title{font-size:2.1rem;letter-spacing:-.025em}
+.rs-retake{margin-top:2rem}
+.rs-retake .btn{display:block;width:100%;max-width:560px;margin:0 auto;padding:1.3rem 2rem;font-size:.9rem}
+
+
+/* ── RESULTS PRIORITY: 1) next-step CTA  2) email + download  3) retake ── */
+.rs-callout{background:var(--white);border:1px solid var(--rule);border-left:8px solid var(--taupe);padding:2rem 2.5rem}
+.rs-callout-lbl{color:var(--taupe)}
+.rs-callout-body{color:var(--graphite);font-size:1.1rem}
+
+.rs-cta{background:var(--black);border:none;border-top:10px solid #53966b;padding:clamp(2.25rem,6vw,4.5rem);margin-bottom:3.5rem}
+.rs-cta-lbl{color:var(--green-mid);font-size:.78rem}
+.rs-cta-title{color:var(--white);font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.035em;margin-bottom:1.4rem}
+.rs-cta-body{color:rgba(255,255,255,.8);font-size:1.25rem;line-height:1.7;max-width:640px;margin-bottom:2.5rem}
+.rs-cta-row{gap:1rem}
+.rs-cta-row .btn-grn{background:#53966b;border-color:#53966b;color:var(--white);font-size:1rem;padding:1.4rem 2.6rem}
+.rs-cta-row .btn-grn:hover{background:var(--white);border-color:var(--white);color:var(--black)}
+.rs-cta-row .btn-ol-dk{color:var(--white);border:2px solid rgba(255,255,255,.4);font-size:.85rem;padding:1.4rem 2rem}
+.rs-cta-row .btn-ol-dk:hover{border-color:var(--white)}
+
+.rs-actions{border-top:none;padding-top:0;margin-top:0;margin-bottom:0;gap:1rem}
+.rs-actions .btn{border:2px solid var(--black);color:var(--black);font-size:.8rem;padding:1.05rem 1.9rem}
+.rs-actions .btn:hover{background:var(--black);color:var(--white);border-color:var(--black)}
+
+.rs-retake{margin-top:2.75rem;padding-top:1.75rem;border-top:1px solid var(--rule)}
+.rs-retake .btn{display:inline-block;width:auto;max-width:none;margin:0;background:transparent;color:var(--black);border:1px solid var(--black);font-size:.72rem;padding:.8rem 1.6rem}
+.rs-retake .btn:hover{background:var(--black);color:var(--white);border-color:var(--black)}
+
+.qz-tabs span{flex:1 1 0;min-width:0}
+
 /* ── PRINT (download-as-PDF view) ── */
 @media print{
   #start,#quiz,.rs-actions,.rs-retake,.modal-overlay{display:none!important}
@@ -302,12 +384,14 @@ h2.sh.lt{color:var(--white)}
      SCREEN 2 — QUIZ
 ═══════════════════════════════════════════════════════════ -->
 <section id="quiz">
+  <div class="qz-tabs"><div class="qz-tabs-in" id="qzTabs"><span data-p="Mission"><b>01</b> Mission</span><span data-p="Money"><b>02</b> Money</span><span data-p="Team"><b>03</b> Team</span><span data-p="Gameplan"><b>04</b> Gameplan</span><span data-p="Story"><b>05</b> Story</span></div></div>
   <div class="qz-wrap">
     <div class="qz-progress-track"><div class="qz-progress-fill" id="progressFill"></div></div>
     <div class="qz-meta">
       <span class="qz-pillar-tag" id="pillarTag">MISSION</span>
       <span class="qz-count" id="questionCount">Question 1 of 20</span>
     </div>
+    <div class="qz-item" id="itemName"></div>
     <div class="qz-question" id="questionText"></div>
     <div class="qz-options" id="optionsContainer"></div>
     <div class="qz-nav">
@@ -365,7 +449,7 @@ h2.sh.lt{color:var(--white)}
         <button class="btn btn-ol-dk" id="downloadResultsBtn">Download Results (PDF)</button>
       </div>
       <div class="rs-retake">
-        <a href="#" id="retakeBtn">Retake the Program Ready Scorecard</a>
+        <button type="button" class="btn btn-dk" id="retakeBtn">Retake the Program Ready Scorecard</button>
       </div>
       <p style="text-align:center;font-size:.72rem;color:var(--taupe);margin-top:2.5rem;padding-bottom:1rem">© 2026 Pageturn. All rights reserved.</p>
 
@@ -472,6 +556,12 @@ function renderQuestion(){
   document.getElementById('pillarTag').innerHTML = `<span class="ic ${PILLAR_ICON[q.pillar]}"></span>${q.pillar.toUpperCase()}`;
   document.getElementById('questionCount').textContent = `Question ${currentQ + 1} of ${QUESTIONS.length}`;
   document.getElementById('questionText').textContent = q.text;
+  document.getElementById('itemName').textContent = q.item;
+  const pIdx = PILLAR_ORDER.indexOf(q.pillar);
+  Array.from(document.querySelectorAll('#qzTabs span')).forEach((t, i) => {
+    t.classList.toggle('cur', i === pIdx);
+    t.classList.toggle('done', i < pIdx);
+  });
   document.getElementById('progressFill').style.width = (((currentQ) / QUESTIONS.length) * 100) + '%';
 
   const container = document.getElementById('optionsContainer');
@@ -580,13 +670,13 @@ function computeResults(){
 const TIER_CONTENT = {
   'clarity-launch': {
     title: 'Start with Clarity Launch™',
-    body: "Mission and Money are the two pillars every program needs before any other decision gets made \u2014 and that's where your gap is right now. Clarity Launch™ activates both in a focused sprint, typically four weeks.",
+    body: "Mission and Money are the two pillars every program needs before any other decision gets made \u2014 and that's where your gap is right now. Clarity Launch™ activates both in a focused sprint.",
     href: 'clarity-launch.html',
     btnText: 'Learn About Clarity Launch™'
   },
   'implementation-planning': {
     title: 'You\u2019re Ready for Implementation Planning™',
-    body: "Mission and Money are in solid shape \u2014 the gap is in Team and Gameplan: who does what, and whether you're actually ready to execute. Implementation Planning™ builds both, typically over three to four months.",
+    body: "Mission and Money are in solid shape \u2014 the gap is in Team and Gameplan: who does what, and whether you're actually ready to execute. Implementation Planning™ builds both.",
     href: 'implementation-planning.html',
     btnText: 'Learn About Implementation Planning™'
   },
