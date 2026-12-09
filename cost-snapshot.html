@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cost Snapshot | Pageturn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
 /* =====================================================================
@@ -21,22 +21,23 @@
   --brand-secondary:   #3A3D40;   /* Warm Graphite — body text, subheaders */
   --brand-dark:        #1C1D1F;   /* Charcoal Black — headers, nav, structure */
 
-  --bg:                #D6CFC2;   /* Muted Sand — primary background */
-  --bg-muted:          #D6CFC2;   /* Muted Sand — sections, cards bg */
-  --bg-card:           #F3F1EC;   /* Soft Off-White — card surfaces */
+  --bg:                #FFFFFF;   /* Muted Sand — primary background */
+  --bg-muted:          #F3F1EC;   /* Muted Sand — sections, cards bg */
+  --bg-card:           #FFFFFF;   /* Soft Off-White — card surfaces */
   --fg:                #1C1D1F;   /* Charcoal Black — primary text */
   --fg-muted:          #3A3D40;   /* Warm Graphite — secondary text */
-  --border:            #A89F91;   /* Clay Taupe — borders */
-  --radius:            0.75rem;
+  --border:            rgba(58,61,64,0.18);   /* Clay Taupe — borders */
+  --radius:            0;
 
-  --font:              'Inter', system-ui, sans-serif;
+  --font:              'Lato', system-ui, sans-serif;
+  --font-head:         'Space Grotesk', 'Lato', system-ui, sans-serif;
   --font-size-base:    16px;
   --line-height:       1.65;
 
   /* Primary button colors — derived from brand */
   --btn-bg:            #1C1D1F;   /* Charcoal Black buttons */
   --btn-fg:            #F3F1EC;   /* Soft Off-White on dark buttons */
-  --btn-hover:         #3A3D40;   /* Warm Graphite hover */
+  --btn-hover:         #6F7F74;   /* Warm Graphite hover */
 }
 
 /* ─── RESET & BASE ─── */
@@ -507,6 +508,55 @@ input.error, select.error { border-color: #dc2626; }
 .page.active { display: flex; }
 
 
+
+/* ─── PROGRAM READY SCORECARD AESTHETIC (Space Grotesk heads + Lato body, square, heavy rules) ─── */
+h1,h2,h3,h4,h5,h6,.logo-name,.section-title,.range-label,.range-number,.range-target-label,.range-target-number,
+.metric-label,.metric-value,.info-label,.breadcrumbs,.hero-badge,.section-num,.breakdown-table th,.btn,
+#report-page .report-meta,.footer-brand{font-family:var(--font-head)}
+h1,h2,h3{letter-spacing:-0.025em}
+.btn{text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;font-weight:700;box-shadow:none!important}
+.btn-primary{background:#53966b;border-color:#53966b;color:#fff}
+.btn-primary:hover{background:#437a57;border-color:#437a57}
+.btn-outline{border:2px solid var(--brand-dark);color:var(--brand-dark)}
+.btn-outline:hover{background:var(--brand-dark);color:#fff}
+.btn-ghost:hover{background:var(--bg-muted)}
+.btn-lg{font-size:.85rem}
+#hero button,#hero .hero-content button{font-family:var(--font-head)!important;text-transform:uppercase;letter-spacing:.1em!important;font-size:.82rem!important;font-weight:700!important;box-shadow:none!important}
+#home-page h1{font-family:var(--font-head)}
+#app-header{background:#fff;border-bottom:1px solid var(--border)}
+.breadcrumbs{text-transform:uppercase;letter-spacing:.14em;font-size:.68rem}
+#wizard-page,#results-page,#report-page{background:var(--bg-muted)}
+.card,.form-section,.info-card,.consider-card,.chart-wrap,.cta-card,.highlight-box{border-radius:0!important;box-shadow:none!important;border:1px solid var(--border)}
+.form-section{border-top:4px solid var(--brand-dark)}
+.form-section-header{background:#fff;border-bottom:1px solid var(--border)}
+.section-num{background:var(--brand-dark);color:#fff}
+input[type="text"],input[type="email"],input[type="number"],select,textarea{background:var(--bg-muted);border:1px solid var(--border);border-radius:0;font-size:.95rem}
+input:focus,select:focus,textarea:focus{border-color:var(--brand-primary);box-shadow:none}
+.form-group > label .optional{text-transform:none;letter-spacing:0}
+.form-group > label{font-family:var(--font-head);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-primary);font-weight:600}
+label{font-family:var(--font)}
+
+.range-banner{border-radius:0;box-shadow:none;border-left:8px solid #53966b}
+.range-number,.range-target-number{font-weight:700;letter-spacing:-0.04em}
+.highlight-primary{border-bottom:8px solid #53966b}
+.highlight-muted{background:#fff}
+.metric-card{background:var(--bg-muted);border-radius:0;border-left:4px solid var(--brand-accent)}
+.metric-value{font-weight:700}
+.breakdown-table th{background:var(--brand-dark);color:#fff;border-bottom:none;letter-spacing:.14em;font-size:.7rem}
+.breakdown-table tr:last-child td{background:var(--bg-muted);color:var(--brand-dark);border-top:2px solid var(--brand-dark)}
+.info-icon,.consider-icon,.feature-icon{border-radius:0;background:rgba(111,127,116,0.15)}
+.consider-card{border-top:4px solid var(--brand-dark)}
+.consider-card:hover{box-shadow:none}
+.consider-list li::before{content:'■';font-size:.5rem;margin-top:.45rem}
+.alert-box{border-radius:0;background:#fff;border:1px solid var(--border);border-left:8px solid var(--brand-accent)}
+.cta-card{border:none;border-top:8px solid var(--brand-dark);background:var(--bg-muted)}
+.section-divider hr{border-top:2px solid var(--brand-dark)}
+#report-page .report-header{border-bottom:8px solid #53966b}
+.report-toolbar{background:rgba(255,255,255,.92)}
+#wizard-errors{border-radius:0!important}
+#results-page span[style*="border-radius:999px"],#wizard-page span[style*="border-radius:999px"],#report-page span[style*="border-radius:999px"]{border-radius:0!important;background:var(--brand-dark)!important;color:#fff!important}
+.disclaimer-section h6{font-family:var(--font-head)}
+
 /* ─── EMBED MODE (when loaded inside Hostinger builder) ─── */
 body.embed-mode #app-header { display: none !important; }
 body.embed-mode #app-footer { display: none !important; }
@@ -642,7 +692,7 @@ body.embed-mode #hero { min-height: 600px; }
         Please fix the highlighted fields below before continuing.
       </div>
 
-      <form id="wizard-form" onsubmit="submitWizard(event)" style="display:flex; flex-direction:column; gap:1.5rem;">
+      <form id="wizard-form" novalidate autocomplete="on" onsubmit="submitWizard(event)" style="display:flex; flex-direction:column; gap:1.5rem;">
 
         <!-- Section 1: Project Info -->
         <div class="form-section">
@@ -1316,12 +1366,12 @@ function showPage(name) {
     } catch(e) {}
   }, 100);
   if (name === 'results') {
-    renderResults();
+    try { renderResults(); } catch (err) { console.error('renderResults failed', err); }
     // Update URL so current link is always shareable
     const url = buildShareURL();
     window.history.replaceState({}, '', url);
   }
-  if (name === 'report') renderReport();
+  if (name === 'report') { try { renderReport(); } catch (err) { console.error('renderReport failed', err); } }
 }
 
 function updateHeader(page) {
@@ -1353,9 +1403,25 @@ function startOver() {
 // ================================================================
 //  WIZARD VALIDATION & SUBMIT
 // ================================================================
+
+// Re-sync base cost when the type is set by autofill or back/forward restore
+function syncTypeFromAutofill(){
+  const t=document.getElementById('f-type'), b=document.getElementById('f-basecost');
+  if(t && b && t.value && !b.value.trim()) onProjectTypeChange(t.value);
+}
+window.addEventListener('pageshow', syncTypeFromAutofill);
+document.addEventListener('input', syncTypeFromAutofill, true);
+document.addEventListener('change', syncTypeFromAutofill, true);
 function submitWizard(e) {
   e.preventDefault();
   const v = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+
+  // Browser autofill can set the dropdown without firing a change event, leaving base cost blank.
+  const typeEl = document.getElementById('f-type');
+  const baseEl = document.getElementById('f-basecost');
+  if (typeEl && baseEl && typeEl.value && !baseEl.value.trim()) {
+    onProjectTypeChange(typeEl.value);
+  }
 
   const errors = {};
   if (!v('f-projectName')) errors.projectName = true;
@@ -1411,7 +1477,7 @@ function submitWizard(e) {
   state.soft = parseFloat(document.getElementById('f-soft').value) || 23;
   state.owner = parseFloat(document.getElementById('f-owner').value) || 10;
   state.contingency = parseFloat(document.getElementById('f-contingency').value) || 10;
-  state.escalation = parseFloat(document.getElementById('f-escalation').value) || 6;
+  { const ev = parseFloat(document.getElementById('f-escalation').value); state.escalation = isNaN(ev) ? 4 : ev; }
 
   showPage('results');
 }
