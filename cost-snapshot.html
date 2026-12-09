@@ -876,7 +876,7 @@ body.embed-mode #hero { min-height: 600px; }
         </div>
         <hr class="range-divider">
         <div>
-          <div class="range-target-label">Expected Planning Target</div>
+          <div class="range-target-label">Conceptual Cost Model</div>
           <div class="range-target-number" id="r-target"></div>
         </div>
       </div>
@@ -901,7 +901,7 @@ body.embed-mode #hero { min-height: 600px; }
 
       <!-- Breakdown Table -->
       <div class="mb-10">
-        <h2 style="font-size:1.4rem; margin-bottom:1rem;">Estimated Breakdown Matrix</h2>
+        <h2 style="font-size:1.4rem; margin-bottom:1rem;">Conceptual Breakdown Matrix</h2>
         <div class="card" style="padding:0; overflow:hidden;">
           <table class="breakdown-table" id="r-table"></table>
         </div>
@@ -985,7 +985,7 @@ body.embed-mode #hero { min-height: 600px; }
         <h2 style="font-size:1.4rem; border-bottom:1px solid var(--border); padding-bottom:0.625rem; margin-bottom:1.5rem;">Financial Snapshot</h2>
         <div class="grid-2 mb-6">
           <div class="highlight-box highlight-primary">
-            <div class="metric-label">Expected Target</div>
+            <div class="metric-label">Conceptual Cost Model</div>
             <div class="metric-value" id="rp-target"></div>
           </div>
           <div class="highlight-box highlight-muted">
@@ -1528,6 +1528,7 @@ function renderResults() {
     { icon:'🏛', label:'Organization', value: state.orgName },
     { icon:'📐', label:'Project Type', value: state.projectType },
     { icon:'⬛', label:'Total Area', value: Number(state.sqft).toLocaleString() + ' sq.ft.' },
+    ...(state.rooms && Number(state.rooms) > 0 ? [{ icon:'🏫', label:'Classrooms', value: Number(state.rooms).toLocaleString() }] : []),
     { icon:'📅', label:'Const. Start', value: state.year },
   ];
   document.getElementById('r-summary-cards').innerHTML = summaryItems.map(i => `
@@ -1543,7 +1544,7 @@ function renderResults() {
     makeChart('chart-range', {
       type: 'bar',
       data: {
-        labels: ['Low Range', 'Expected Target', 'High Range'],
+        labels: ['Low Range', 'Conceptual Cost Model', 'High Range'],
         datasets: [{ data: [c.low, c.target, c.high], backgroundColor: ['#3A3D40','#6F7F74','#A89F91'], borderRadius: 4 }]
       },
       options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => fmt(ctx.raw) } } }, scales: { x: { ticks: { callback: v => fmt(v) }, grid: { display: false } }, y: { grid: { display: false } } } }
@@ -1572,10 +1573,10 @@ function renderResults() {
     ['Project Contingency', c.cont],
   ];
   document.getElementById('r-table').innerHTML = `
-    <thead><tr><th>Cost Component</th><th>Estimated Amount</th></tr></thead>
+    <thead><tr><th>Cost Component</th><th>Conceptual Amount</th></tr></thead>
     <tbody>
       ${rows.map(([l,v]) => `<tr><td>${l}</td><td>${fmt(v)}</td></tr>`).join('')}
-      <tr><td>Total Expected Target</td><td>${fmt(c.target)}</td></tr>
+      <tr><td>Total Conceptual Cost Model</td><td>${fmt(c.target)}</td></tr>
     </tbody>`;
 
   // Considerations
@@ -1614,6 +1615,7 @@ function renderReport() {
     { icon:'🏛', label:'Organization', value: state.orgName },
     { icon:'📐', label:'Project Type', value: state.projectType },
     { icon:'⬛', label:'Total Area', value: Number(state.sqft).toLocaleString() + ' sq.ft.' },
+    ...(state.rooms && Number(state.rooms) > 0 ? [{ icon:'🏫', label:'Classrooms', value: Number(state.rooms).toLocaleString() }] : []),
     { icon:'📅', label:'Const. Start', value: state.year },
   ];
   document.getElementById('rp-summary').innerHTML = summaryItems.map(i => `
@@ -1631,10 +1633,10 @@ function renderReport() {
     ['Project Contingency', c.cont],
   ];
   document.getElementById('rp-table').innerHTML = `
-    <thead><tr><th>Cost Component</th><th>Estimated Amount</th></tr></thead>
+    <thead><tr><th>Cost Component</th><th>Conceptual Amount</th></tr></thead>
     <tbody>
       ${rows.map(([l,v]) => `<tr><td>${l}</td><td>${fmt(v)}</td></tr>`).join('')}
-      <tr><td>Total Expected Target</td><td>${fmt(c.target)}</td></tr>
+      <tr><td>Total Conceptual Cost Model</td><td>${fmt(c.target)}</td></tr>
     </tbody>`;
 
   // Considerations
@@ -1654,7 +1656,7 @@ function renderReport() {
     // Range bar
     makeChart('rp-chart-range', {
       type: 'bar',
-      data: { labels: ['Low Range', 'Expected Target', 'High Range'], datasets: [{ data: [c.low, c.target, c.high], backgroundColor: ['#3A3D40','#6F7F74','#A89F91'], borderRadius: 4 }] },
+      data: { labels: ['Low Range', 'Conceptual Cost Model', 'High Range'], datasets: [{ data: [c.low, c.target, c.high], backgroundColor: ['#3A3D40','#6F7F74','#A89F91'], borderRadius: 4 }] },
       options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => fmt(ctx.raw) } } }, scales: { x: { ticks: { callback: v => fmt(v) }, grid: { display: false } }, y: { grid: { display: false } } } }
     });
     // Pie
