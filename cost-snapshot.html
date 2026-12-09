@@ -557,6 +557,37 @@ label{font-family:var(--font)}
 #results-page span[style*="border-radius:999px"],#wizard-page span[style*="border-radius:999px"],#report-page span[style*="border-radius:999px"]{border-radius:0!important;background:var(--brand-dark)!important;color:#fff!important}
 .disclaimer-section h6{font-family:var(--font-head)}
 
+.next-step{background:var(--brand-dark);border-top:10px solid #53966b;padding:clamp(2rem,6vw,4.5rem);margin-bottom:2.5rem}
+.ns-lbl{display:block;font-family:var(--font-head);font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8F9E94;margin-bottom:1rem}
+.ns-title{font-family:var(--font-head);font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.035em;color:#fff;margin-bottom:1.4rem}
+.ns-title sup{font-size:.4em;vertical-align:super;letter-spacing:0}
+.ns-body{font-size:clamp(1.05rem,2.2vw,1.25rem);line-height:1.7;color:rgba(255,255,255,.82);max-width:640px;margin-bottom:2.25rem}
+.ns-row{display:flex;gap:1rem;flex-wrap:wrap}
+.ns-row .btn{white-space:normal;justify-content:center;text-align:center}
+.ns-primary{background:#53966b;border:2px solid #53966b;color:#fff;font-size:.9rem;padding:1.3rem 2.2rem}
+.ns-primary:hover{background:#fff;border-color:#fff;color:var(--brand-dark);text-decoration:none}
+.ns-secondary{background:transparent;border:2px solid rgba(255,255,255,.4);color:#fff;font-size:.85rem;padding:1.3rem 2rem}
+.ns-secondary:hover{border-color:#fff;background:transparent;color:#fff;text-decoration:none}
+
+
+/* ─── HOME (scorecard start-screen layout) ─── */
+.hm-wrap{position:relative;z-index:3;width:100%;max-width:1000px;text-align:left}
+.hm-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-head);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8F9E94;margin-bottom:2rem;border:1px solid rgba(111,127,116,.32);padding:.45rem .95rem;background:rgba(28,29,31,.4)}
+.hm-dot{width:5px;height:5px;border-radius:50%;background:#6F7F74;display:block}
+.hm-h1{font-family:var(--font-head);font-size:clamp(2.8rem,8vw,5.2rem);font-weight:700;line-height:1.02;letter-spacing:-.035em;color:#fff;margin-bottom:1.75rem}
+.hm-h1 span{color:#D6CFC2}
+.hm-sub{font-size:clamp(1.1rem,2.2vw,1.3rem);line-height:1.75;font-weight:300;color:rgba(255,255,255,.7);max-width:640px;margin-bottom:2.25rem}
+.hm-cta{display:inline-block;background:#53966b;color:#fff;border:none;cursor:pointer;font-family:var(--font-head);font-size:.9rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:1.15rem 2.6rem;margin-bottom:2.75rem;transition:background .15s}
+.hm-cta:hover{background:#437a57}
+.hm-pillars{display:flex;flex-direction:column;background:rgba(28,29,31,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);border-top:4px solid #6F7F74;padding:.5rem 2rem}
+.hm-pillar{display:flex;align-items:center;gap:1.75rem;padding:1.5rem 0}
+.hm-pillar:not(:last-child){border-bottom:1px solid rgba(255,255,255,.07)}
+.hm-n{font-family:var(--font-head);font-size:clamp(2.2rem,5vw,3.2rem);font-weight:300;line-height:1;color:rgba(255,255,255,.22);width:4.2rem;flex-shrink:0}
+.hm-ic{width:56px;height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:1px solid rgba(111,127,116,.4);background:rgba(111,127,116,.15);color:#8F9E94}
+.hm-t{font-family:var(--font-head);font-size:1.35rem;font-weight:700;letter-spacing:-.02em;color:#fff;margin-bottom:.3rem}
+.hm-d{font-size:.98rem;line-height:1.6;font-weight:400;color:rgba(255,255,255,.55);max-width:480px;margin:0}
+@media(max-width:600px){.hm-n{width:2.6rem}.hm-ic{display:none}.hm-pillars{padding:.25rem 1.2rem}.hm-pillar{gap:1rem}}
+
 /* ─── EMBED MODE (when loaded inside Hostinger builder) ─── */
 body.embed-mode #app-header { display: none !important; }
 body.embed-mode #app-footer { display: none !important; }
@@ -605,59 +636,43 @@ body.embed-mode #hero { min-height: 600px; }
 <div id="home-page" class="page active">
   <main style="flex:1; display:flex; flex-direction:column;">
 
-    <section id="hero" style="min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:5rem 1.25rem 3rem;">
+    <section id="hero" style="min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:4.5rem 1.25rem 3rem;">
       <div class="hero-overlay"></div>
       <div class="hero-dots"></div>
 
-      <div style="position:relative; z-index:3; text-align:center; max-width:820px; width:100%;">
+      <div class="hm-wrap">
 
-        <!-- Badge -->
-        <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.72rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#8F9E94; margin-bottom:2rem; border:1px solid rgba(111,127,116,0.32); padding:0.4rem 0.9rem; background:rgba(28,29,31,0.4);">
-          <span style="width:5px; height:5px; border-radius:50%; background:#6F7F74; display:block; flex-shrink:0;"></span>
-          Conceptual Planning Tool
-        </div>
+        <div class="hm-tag"><span class="hm-dot"></span>Conceptual Planning Tool</div>
 
-        <!-- Title -->
-        <h1 style="color:#ffffff; font-size:clamp(2.6rem,6.5vw,4.2rem); font-weight:700; line-height:1.08; letter-spacing:-0.03em; margin-bottom:1.25rem;">
-          Project Cost<br><span style="color:#D6CFC2;">Snapshot</span>
-        </h1>
+        <h1 class="hm-h1">Project Cost<br><span>Snapshot</span></h1>
 
-        <!-- Subtitle -->
-        <p style="color:rgba(255,255,255,0.58); font-size:1.05rem; line-height:1.75; font-weight:300; max-width:540px; margin:0 auto 1.75rem;">
-          Turn a school project idea into a preliminary planning snapshot — before committing to design.
-        </p>
+        <p class="hm-sub">Turn a school project idea into a preliminary planning snapshot — before committing to design.</p>
 
-        <!-- CTA -->
-        <div style="margin-bottom:2.5rem;">
-          <button style="display:inline-block; background:#53966b; color:#ffffff; border:none; font-family:var(--font); font-size:0.9rem; font-weight:600; letter-spacing:0.04em; padding:1rem 2.5rem; box-shadow:0 4px 16px rgba(83,150,107,0.3); cursor:pointer;"
-            onmouseover="this.style.background='#447d58'"
-            onmouseout="this.style.background='#53966b'"
-            onclick="showPage('wizard')">
-            Create a Snapshot →
-          </button>
-        </div>
+        <button class="hm-cta" onclick="showPage('wizard')">Create a Snapshot →</button>
 
-        <!-- Feature list -->
-        <div style="display:flex; flex-direction:column; max-width:540px; margin:0 auto; text-align:left; background:rgba(28,29,31,0.5); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.08); padding:1.25rem 1.75rem;">
-          <div style="display:flex; align-items:flex-start; gap:1.25rem; padding:0.875rem 0; border-bottom:1px solid rgba(255,255,255,0.06);">
-            <span style="width:32px; height:32px; border-radius:50%; border:1px solid rgba(111,127,116,0.5); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:0.68rem; font-weight:600; letter-spacing:0.08em; color:rgba(111,127,116,0.9);">01</span>
-            <div style="padding-top:0.3rem;">
-              <div style="font-size:0.95rem; font-weight:700; color:#ffffff; margin-bottom:0.2rem;">Order of Magnitude Costs</div>
-              <p style="font-size:0.85rem; color:rgba(255,255,255,0.45); line-height:1.55; margin:0; font-weight:300;">Hard construction, soft costs, and compound escalation — auto-calculated by project type.</p>
+        <div class="hm-pillars">
+          <div class="hm-pillar">
+            <span class="hm-n">01</span>
+            <span class="hm-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><rect x="8" y="6" width="8" height="3"/><path d="M8 13h2M12 13h2M8 17h2M12 17h2M16 13v4"/></svg></span>
+            <div class="hm-body">
+              <div class="hm-t">Order of Magnitude Costs</div>
+              <p class="hm-d">Hard construction, soft costs, and compound escalation — auto-calculated by project type.</p>
             </div>
           </div>
-          <div style="display:flex; align-items:flex-start; gap:1.25rem; padding:0.875rem 0; border-bottom:1px solid rgba(255,255,255,0.06);">
-            <span style="width:32px; height:32px; border-radius:50%; border:1px solid rgba(111,127,116,0.5); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:0.68rem; font-weight:600; letter-spacing:0.08em; color:rgba(111,127,116,0.9);">02</span>
-            <div style="padding-top:0.3rem;">
-              <div style="font-size:0.95rem; font-weight:700; color:#ffffff; margin-bottom:0.2rem;">Due Diligence Studies</div>
-              <p style="font-size:0.85rem; color:rgba(255,255,255,0.45); line-height:1.55; margin:0; font-weight:300;">The critical studies, testing, and surveys needed to mitigate risk before drawing plans.</p>
+          <div class="hm-pillar">
+            <span class="hm-n">02</span>
+            <span class="hm-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"/></svg></span>
+            <div class="hm-body">
+              <div class="hm-t">Due Diligence Studies</div>
+              <p class="hm-d">The critical studies, testing, and surveys needed to mitigate risk before drawing plans.</p>
             </div>
           </div>
-          <div style="display:flex; align-items:flex-start; gap:1.25rem; padding:0.875rem 0;">
-            <span style="width:32px; height:32px; border-radius:50%; border:1px solid rgba(111,127,116,0.5); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:0.68rem; font-weight:600; letter-spacing:0.08em; color:rgba(111,127,116,0.9);">03</span>
-            <div style="padding-top:0.3rem;">
-              <div style="font-size:0.95rem; font-weight:700; color:#ffffff; margin-bottom:0.2rem;">Owner Scope Protection</div>
-              <p style="font-size:0.85rem; color:rgba(255,255,255,0.45); line-height:1.55; margin:0; font-weight:300;">Hidden owner costs like FF&amp;E, moving, and technology that are often missed in early planning.</p>
+          <div class="hm-pillar">
+            <span class="hm-n">03</span>
+            <span class="hm-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg></span>
+            <div class="hm-body">
+              <div class="hm-t">Owner Scope Protection</div>
+              <p class="hm-d">Hidden owner costs like FF&amp;E, moving, and technology that are often missed in early planning.</p>
             </div>
           </div>
         </div>
@@ -902,16 +917,28 @@ body.embed-mode #hero { min-height: 600px; }
         <div id="r-considerations-bottom"></div>
       </div>
 
+      <!-- Next-step funnel -->
+      <div class="next-step mt-10">
+        <span class="ns-lbl">Recommended Next Step</span>
+        <h2 class="ns-title">Start with Clarity Launch<sup>™</sup></h2>
+        <p class="ns-body">Ready to validate these assumptions and turn this snapshot into an actionable master plan? Pageturn's Clarity Launch helps districts prioritize, sequence, and protect their capital plans.</p>
+        <div class="ns-row">
+          <a class="btn ns-primary" href="https://www.pageturn.co" target="_blank" rel="noopener">Learn About Clarity Launch™ →</a>
+          <a class="btn ns-secondary" href="mailto:nathan@pageturn.co?subject=Clarity%20Launch%20-%20Cost%20Snapshot%20follow-up" >Contact Pageturn</a>
+        </div>
+      </div>
+
       <!-- Bottom Actions -->
-      <div class="mt-10 pt-8 text-center" style="border-top:1px solid var(--border);">
-        <p style="color:var(--fg-muted); font-size:0.9rem; margin:0 auto 1.5rem;">Ready to validate these assumptions and turn this snapshot into an actionable master plan? Pageturn's Clarity Launch helps districts prioritize, sequence, and protect their capital plans.</p>
+      <div class="pt-8 text-center">
         <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-          <button class="btn btn-ghost" onclick="startOver()">↺ Start Over</button>
           <button class="btn btn-outline" onclick="copyShareLink(this)">🔗 Copy Shareable Link</button>
           <button class="btn btn-outline" onclick="emailMyselfCopy()">✉ Email Myself a Copy</button>
-          <button class="btn btn-primary btn-lg" onclick="showPage('report')">📄 Prepare Printable Report</button>
+          <button class="btn btn-outline" onclick="showPage('report')">📄 Prepare Printable Report</button>
         </div>
         <p style="color:var(--fg-muted); font-size:0.75rem; margin:0.75rem auto 0; max-width:60ch;">"Email Myself a Copy" opens your own email app with a link pre-filled — Pageturn does not collect or store your email address.</p>
+        <div style="margin-top:1.75rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+          <button class="btn btn-ghost" onclick="startOver()">↺ Start Over</button>
+        </div>
       </div>
     </div>
   </main>

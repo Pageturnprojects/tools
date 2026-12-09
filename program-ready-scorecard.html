@@ -302,6 +302,39 @@ h2.sh.lt{color:var(--white)}
 
 .qz-tabs span{flex:1 1 0;min-width:0}
 
+
+/* ── START SCREEN: keep the Start button above the fold ── */
+.st-wrap{padding-top:clamp(2.5rem,9vh,5.5rem)}
+.st-tag{margin-bottom:clamp(1rem,3vh,1.75rem)}
+.st-h1{font-size:clamp(2.4rem,min(6.2vw,9.5vh),4.6rem);margin-bottom:clamp(1rem,2.5vh,1.5rem)}
+.st-sub{font-size:clamp(1.02rem,2.2vh,1.2rem);margin-bottom:clamp(1.5rem,4vh,2.25rem)}
+
+
+/* ── CTA sits directly under the score ── */
+.rs-cta-top{padding:3rem 0 0}
+.rs-cta-top .rs-cta{margin-bottom:0}
+.rs-body{padding-top:3.5rem}
+
+
+.rs-hero{padding:3rem 0 2.5rem}
+.rs-score-num{font-size:clamp(4.5rem,13vw,8rem)}
+.rs-band{font-size:clamp(1.8rem,4vw,2.6rem);margin:.35rem 0 .9rem}
+.rs-band-desc{font-size:1.05rem}
+.rs-cta-top{padding-top:2rem}
+.rs-cta{padding:clamp(1.75rem,4vw,3rem) clamp(1.75rem,5vw,3.5rem)}
+.rs-cta-title{font-size:clamp(1.9rem,4.6vw,2.8rem);margin-bottom:1rem}
+.rs-cta-body{font-size:1.1rem;margin-bottom:1.75rem}
+.rs-cta-row .btn-grn{padding:1.2rem 2.2rem}.rs-cta-row .btn-ol-dk{padding:1.2rem 1.8rem}
+
+
+/* ── GAP CALLOUT lives inside the score hero, to the right ── */
+.rs-hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.rs-hero-r .rs-callout{background:rgba(255,255,255,.06);border:none;border-left:8px solid var(--taupe);padding:2rem 2.25rem;margin:0}
+.rs-hero-r .rs-callout-lbl{color:var(--taupe)}
+.rs-hero-r .rs-callout-body{color:rgba(255,255,255,.88);font-size:1.1rem;line-height:1.7}
+@media(max-width:860px){.rs-hero-in{grid-template-columns:1fr}}
+@media print{.rs-hero-r .rs-callout{background:none;border-left-color:var(--black)}}
+
 /* ── PRINT (download-as-PDF view) ── */
 @media print{
   #start,#quiz,.rs-actions,.rs-retake,.modal-overlay{display:none!important}
@@ -412,12 +445,32 @@ h2.sh.lt{color:var(--white)}
   <div class="rs-hero">
     <div class="st-dots"></div>
     <div class="rs-hero-in">
+      <div class="rs-hero-l">
       <span class="rs-lbl">Your Program Ready Score</span>
       <div><span class="rs-score-num" id="scoreNum">0</span><span class="rs-score-of">/100</span></div>
       <div class="rs-band" id="scoreBand"></div>
       <p class="rs-band-desc" id="scoreBandDesc"></p>
+      </div>
+      <div class="rs-hero-r">
+      <div class="rs-callout">
+        <span class="rs-callout-lbl">Where the gap is</span>
+        <p class="rs-callout-body" id="calloutText"></p>
+      </div>
+      </div>
     </div>
   </div>
+
+  <div class="rs-cta-top"><div class="wrap">
+      <div class="rs-cta">
+        <span class="rs-cta-lbl" id="ctaLbl">Recommended Next Step</span>
+        <div class="rs-cta-title" id="ctaTitle"></div>
+        <p class="rs-cta-body" id="ctaBody"></p>
+        <div class="rs-cta-row">
+          <a href="#" class="btn btn-grn" id="ctaPrimaryBtn">Learn More →</a>
+          <a href="owner-intelligence-framework.html" class="btn btn-ol-dk">Read the Full Framework</a>
+        </div>
+      </div>
+  </div></div>
 
   <div class="rs-body">
     <div class="wrap">
@@ -429,20 +482,6 @@ h2.sh.lt{color:var(--white)}
         <div class="rs-bars" id="barsContainer"></div>
       </div>
 
-      <div class="rs-callout">
-        <span class="rs-callout-lbl">Where the gap is</span>
-        <p class="rs-callout-body" id="calloutText"></p>
-      </div>
-
-      <div class="rs-cta">
-        <span class="rs-cta-lbl" id="ctaLbl">Recommended Next Step</span>
-        <div class="rs-cta-title" id="ctaTitle"></div>
-        <p class="rs-cta-body" id="ctaBody"></p>
-        <div class="rs-cta-row">
-          <a href="#" class="btn btn-grn" id="ctaPrimaryBtn">Learn More →</a>
-          <a href="owner-intelligence-framework.html" class="btn btn-ol-dk">Read the Full Framework</a>
-        </div>
-      </div>
 
       <div class="rs-actions">
         <button class="btn btn-ol-dk" id="emailResultsBtn">Email Me My Results</button>
