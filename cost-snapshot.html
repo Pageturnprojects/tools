@@ -589,64 +589,30 @@ label{font-family:var(--font)}
 @media(max-width:600px){.hm-n{width:2.6rem}.hm-ic{display:none}.hm-pillars{padding:.25rem 1.2rem}.hm-pillar{gap:1rem}}
 
 
-/* ─── PASS 3: height-aware start screen, results priority order, mobile hardening ─── */
-.hm-h1{font-size:clamp(2.1rem,min(8vw,8.5vh),5.2rem);margin-bottom:clamp(.9rem,2.5vh,1.75rem)}
-.hm-tag{margin-bottom:clamp(1rem,3vh,2rem)}
-.hm-sub{font-size:clamp(1rem,min(2.2vw,2.6vh),1.3rem);margin-bottom:clamp(1.1rem,3vh,2.25rem)}
-.hm-cta{margin-bottom:clamp(1.5rem,4vh,2.75rem)}
-.hm-pillar{padding:clamp(.9rem,2.4vh,1.5rem) 0}
-
-input[type="text"],input[type="email"],input[type="number"],select,textarea{border:2px solid var(--brand-dark)}
-input:focus,select:focus,textarea:focus{border-color:#53966b}
-input.error,select.error{border-color:#dc2626}
-
-/* results hero */
-.res-hero{padding:clamp(2rem,5vw,3.5rem);border-left:none;border-bottom:8px solid #53966b;border-top:4px solid var(--brand-dark)}
-.res-hero .range-target-label{font-size:.78rem;letter-spacing:.18em;color:#8F9E94;opacity:1}
-.res-hero .range-target-number{font-size:clamp(2.6rem,10vw,6.5rem);line-height:1;letter-spacing:-.04em;font-weight:700;margin-bottom:.25rem;overflow-wrap:anywhere}
-.res-hero .range-divider{opacity:.2;margin:1.75rem 0}
-.res-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2rem}
-.res-range > div{min-width:0}
-.res-hero .range-label{font-size:.7rem;letter-spacing:.16em;color:#8F9E94;opacity:1}
-.res-hero .range-number{font-size:clamp(1.4rem,4vw,2.4rem);font-weight:700;letter-spacing:-.03em;overflow-wrap:anywhere}
-.next-step{margin-top:0;margin-bottom:3rem}
-
-/* email / download actions: medium, 2px black outline */
-.res-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--border)}
-.res-actions .btn{border:2px solid var(--brand-dark);color:var(--brand-dark);font-size:.78rem;padding:.9rem 1.6rem}
-.res-actions .btn:hover{background:var(--brand-dark);color:#fff}
-/* start over: smallest, thin black outline, last */
-.res-restart{display:flex;justify-content:center;margin-top:2rem}
-.res-restart-btn{background:transparent;border:1px solid var(--brand-dark);color:var(--brand-dark);font-size:.68rem;padding:.55rem 1.1rem}
-.res-restart-btn:hover{background:var(--brand-dark);color:#fff}
-
-/* mobile hardening */
+/* ─── MOBILE HARDENING (layout unchanged on desktop) ─── */
 img,svg,canvas{max-width:100%}
 canvas{height:auto}
 .grid-2,.grid-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .grid-2 > *,.grid-3 > *,.form-section-body > *,.info-card > *{min-width:0}
 .chart-area{min-width:0;max-width:100%}
-.breakdown-table{table-layout:auto}
 .card:has(.breakdown-table){overflow-x:auto}
 @media (max-width:700px){
   .grid-2,.grid-3{grid-template-columns:minmax(0,1fr)!important}
-  .res-range{grid-template-columns:minmax(0,1fr)}
   .next-step{padding:1.75rem 1.25rem}
   .ns-row,.ns-row .btn{width:100%}
   .ns-row{flex-direction:column}
-  .hm-cta{width:100%;padding:1.1rem 1rem}
-  .res-actions .btn,.form-section + div .btn,#wizard-form button[type="submit"]{width:100%;justify-content:center}
-  #wizard-form > div:last-child{justify-content:stretch!important}
-  .header-inner{height:auto;min-height:56px;padding:.5rem 1.25rem;gap:.5rem}
+  .hm-cta{width:100%}
+  #wizard-form button[type="submit"]{width:100%;justify-content:center}
   .logo-tag{display:none!important}
-  .range-label,.metric-label,.info-label,.breadcrumbs{white-space:normal;word-break:normal;overflow-wrap:normal}
-  .form-section-header{padding:1rem}
-  .form-section-body{padding:1rem}
+  .range-banner .flex{flex-direction:column}
+  .range-banner .flex > div{text-align:left!important}
   .wrap,.wrap-narrow{padding:0 1rem}
   h1,h2,h3{overflow-wrap:break-word}
   .report-toolbar .wrap-narrow{flex-wrap:wrap;gap:.5rem}
   .report-toolbar .wrap-narrow > div{flex-wrap:wrap;gap:.5rem!important;min-width:0;width:100%}
   .report-toolbar .btn{white-space:normal;flex:1 1 auto;justify-content:center}
+  .range-number,.range-target-number{overflow-wrap:anywhere}
+  .res-actions-wrap .btn{width:100%;justify-content:center}
 }
 /* ─── EMBED MODE (when loaded inside Hostinger builder) ─── */
 body.embed-mode #app-header { display: none !important; }
@@ -696,7 +662,7 @@ body.embed-mode #hero { min-height: 600px; }
 <div id="home-page" class="page active">
   <main style="flex:1; display:flex; flex-direction:column;">
 
-    <section id="hero" style="min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:clamp(1.25rem,5vh,4.5rem) 1.25rem clamp(1.25rem,4vh,3rem);">
+    <section id="hero" style="min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:4.5rem 1.25rem 3rem;">
       <div class="hero-overlay"></div>
       <div class="hero-dots"></div>
 
@@ -914,41 +880,32 @@ body.embed-mode #hero { min-height: 600px; }
         </div>
       </div>
 
+      <!-- Project summary cards -->
+      <div class="grid-3 mb-8" id="r-summary-cards"></div>
+
       <!-- Disclaimer (shown before the numbers) -->
       <div class="card mb-6" style="background:var(--bg-muted);">
         <p style="font-size:0.875rem; color:var(--fg-muted); margin:0;"><strong style="color:var(--fg);">Before you read the numbers below:</strong> this is conceptual planning information only — not a cost estimate, budget, bid forecast, or professional opinion of probable cost, and not a basis for financing decisions, ballot measure sizing, or budget approval. See full disclaimer below.</p>
       </div>
 
-      <!-- HERO: the result -->
-      <div class="range-banner res-hero mb-6">
-        <div class="range-target-label">Conceptual Cost Model</div>
-        <div class="range-target-number" id="r-target"></div>
-        <hr class="range-divider">
-        <div class="res-range">
+      <!-- Planning Range Banner -->
+      <div class="range-banner mb-8">
+        <div class="flex justify-between" style="flex-wrap:wrap; gap:2rem; margin-bottom:1.5rem;">
           <div>
             <div class="range-label">Low Cost Snapshot</div>
             <div class="range-number" id="r-low"></div>
           </div>
-          <div>
+          <div style="text-align:right;">
             <div class="range-label">High Cost Snapshot</div>
             <div class="range-number" id="r-high"></div>
           </div>
         </div>
-      </div>
-
-      <!-- Next-step funnel -->
-      <div class="next-step">
-        <span class="ns-lbl">Recommended Next Step</span>
-        <h2 class="ns-title">Start with Clarity Launch<sup>™</sup></h2>
-        <p class="ns-body">Ready to validate these assumptions and turn this snapshot into an actionable master plan? Pageturn's Clarity Launch helps districts prioritize, sequence, and protect their capital plans.</p>
-        <div class="ns-row">
-          <a class="btn ns-primary" href="https://www.pageturn.co/clarity-launch" target="_blank" rel="noopener">Learn About Clarity Launch™ →</a>
-          <a class="btn ns-secondary" href="https://www.pageturn.co/contact-us" target="_blank" rel="noopener">Contact Pageturn</a>
+        <hr class="range-divider">
+        <div>
+          <div class="range-target-label">Conceptual Cost Model</div>
+          <div class="range-target-number" id="r-target"></div>
         </div>
       </div>
-
-      <!-- Project summary cards -->
-      <div class="grid-3 mb-8" style="margin-top:2.5rem" id="r-summary-cards"></div>
 
       <!-- Charts row -->
       <div class="grid-2 mb-8">
@@ -986,14 +943,27 @@ body.embed-mode #hero { min-height: 600px; }
         <div id="r-considerations-bottom"></div>
       </div>
 
-      <!-- Email / download / report -->
-      <div class="res-actions">
-        <button class="btn btn-outline" onclick="copyShareLink(this)">🔗 Copy Shareable Link</button>
-        <button class="btn btn-outline" onclick="emailMyselfCopy()">✉ Email Myself a Copy</button>
-        <button class="btn btn-outline" onclick="showPage('report')">📄 Prepare Printable Report</button>
+      <!-- Next-step funnel -->
+      <div class="next-step mt-10">
+        <span class="ns-lbl">Recommended Next Step</span>
+        <h2 class="ns-title">Start with Clarity Launch<sup>™</sup></h2>
+        <p class="ns-body">Ready to validate these assumptions and turn this snapshot into an actionable master plan? Pageturn's Clarity Launch helps districts prioritize, sequence, and protect their capital plans.</p>
+        <div class="ns-row">
+          <a class="btn ns-primary" href="https://www.pageturn.co/clarity-launch" target="_blank" rel="noopener">Learn About Clarity Launch™ →</a>
+          <a class="btn ns-secondary" href="https://www.pageturn.co/contact-us" target="_blank" rel="noopener">Contact Pageturn</a>
+        </div>
       </div>
-      <div class="res-restart">
-        <button class="btn btn-sm res-restart-btn" onclick="startOver()">↺ Start Over</button>
+
+      <!-- Bottom Actions -->
+      <div class="pt-8 text-center res-actions-wrap">
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="copyShareLink(this)">🔗 Copy Shareable Link</button>
+          <button class="btn btn-outline" onclick="emailMyselfCopy()">✉ Email Myself a Copy</button>
+          <button class="btn btn-outline" onclick="showPage('report')">📄 Prepare Printable Report</button>
+        </div>
+        <div style="margin-top:1.75rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+          <button class="btn btn-ghost" onclick="startOver()">↺ Start Over</button>
+        </div>
       </div>
     </div>
   </main>
@@ -1358,7 +1328,7 @@ const PROJECT_TYPE_CONTENT = {
 //  BASE COST SUGGESTIONS BY PROJECT TYPE ($/SF) — California 2026
 // ================================================================
 const PROJECT_TYPE_BASE_COSTS = {
-  'New Classroom Building':         1100,
+  'New Classroom Building':         1200,
   'Mass Timber Classrooms':         1450,
   'TK/Kinder Classrooms':           1200,
   'Classroom Modernization':         550,
