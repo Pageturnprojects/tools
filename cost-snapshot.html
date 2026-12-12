@@ -42,18 +42,17 @@
 
 /* ─── RESET & BASE ─── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: var(--font-size-base); height: 100%; }
+html { scroll-behavior: smooth; font-size: var(--font-size-base); }
 body {
   font-family: var(--font);
   background: var(--bg-muted);
   color: var(--fg);
   line-height: var(--line-height);
   -webkit-font-smoothing: antialiased;
-  min-height: 100%;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
 }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
 
 a { color: var(--brand-primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -617,8 +616,8 @@ canvas{height:auto}
 /* ─── EMBED MODE (when loaded inside Hostinger builder) ─── */
 body.embed-mode #app-header { display: none !important; }
 body.embed-mode #app-footer { display: none !important; }
-body.embed-mode { min-height: unset; }
 body.embed-mode #hero { min-height: 600px; }
+html.embedded #hero { min-height: 0 !important; }
 /* ─── PRINT ─── */
 @media print {
   #app-header, #app-footer, .report-toolbar, .print-hidden { display: none !important; }
@@ -662,7 +661,7 @@ body.embed-mode #hero { min-height: 600px; }
 <div id="home-page" class="page active">
   <main style="flex:1; display:flex; flex-direction:column;">
 
-    <section id="hero" style="min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:4.5rem 1.25rem 3rem;">
+    <section id="hero" style="min-height:640px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:4.5rem 1.25rem 3rem;">
       <div class="hero-overlay"></div>
       <div class="hero-dots"></div>
 
@@ -1410,13 +1409,8 @@ function showPage(name) {
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
-  // Tell parent iframe to resize
-  setTimeout(() => {
-    try {
-      const h = document.body.scrollHeight;
-      window.parent.postMessage({ type: 'pageturn-resize', height: h }, '*');
-    } catch(e) {}
-  }, 100);
+  // Tell a parent page (if embedded) that the screen changed: re-measure and scroll to the frame top
+  setTimeout(() => reportHeight(true), 60);
   if (name === 'results') {
     try { renderResults(); } catch (err) { console.error('renderResults failed', err); }
     // Update URL so current link is always shareable
@@ -1811,18 +1805,22 @@ function copyShareLink(btnEl) {
 // ================================================================
 //  AUTO-RESIZE FOR EMBED MODE
 // ================================================================
-function reportHeight() {
-  try {
-    const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-    window.parent.postMessage({ type: 'pageturn-resize', height: h }, '*');
-  } catch(e) {}
+const IS_EMBEDDED = (function(){ try { return window.self !== window.top; } catch(e) { return true; } })();
+if (IS_EMBEDDED) document.documentElement.classList.add('embedded');
+
+function reportHeight(scrollTop) {
+  if (!IS_EMBEDDED) return;
+  const h = Math.ceil(document.body.getBoundingClientRect().height);
+  const st = scrollTop === true;
+  try { window.frameElement.style.height = h + 'px'; } catch (e) {}
+  if (st) { try { window.frameElement.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+  try { window.parent.postMessage({ type: 'pageturn-costsnapshot', height: h, scrollTop: st }, '*'); } catch (e) {}
 }
-// Report height on any DOM change
+// Report on load, and whenever the body changes size
+window.addEventListener('load', () => reportHeight(false));
 if (typeof ResizeObserver !== 'undefined') {
-  new ResizeObserver(reportHeight).observe(document.body);
+  new ResizeObserver(() => reportHeight(false)).observe(document.body);
 }
-// Also report on interval as fallback
-setInterval(reportHeight, 800);
 document.addEventListener('DOMContentLoaded', () => {
   // Detect embed mode from URL param
   if (new URLSearchParams(window.location.search).get('embed') === 'true') {
